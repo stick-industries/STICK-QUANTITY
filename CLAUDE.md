@@ -45,7 +45,7 @@ capítulo (concreto, acero, pañete, pisos). Repositorio **público** — es la 
 familia Stick pensada para ser útil a cualquier persona en obra, no solo al Señor Stick.
 
 ## Ubicación
-`C:\Users\kevin\Documents\KEVIN\02. WORK\03. STICK INDUSTRIES\01. STICK SUITE\STICK QUANTITY\`
+`C:\Users\kevin\Documents\KEVIN\02. WORK\03. STICK INDUSTRIES\01. STICK SUITE\07. STICK QUANTITY\`
 
 - Repositorio: `ZafiroSad/STICK-QUANTITY` (público)
 - Despliegue: GitHub Pages — https://zafirosad.github.io/STICK-QUANTITY/
@@ -753,3 +753,24 @@ gh api repos/ZafiroSad/STICK-QUANTITY/pages/builds/latest --jq .status   # queue
 ```
 
 Recordar esta vía si un `push` no dispara el despliegue.
+
+## Modo oscuro v3 «Negro puro» (2026-11-24)
+
+El modo oscuro pasó al STICK UI SYSTEM v3; el claro («Campo y Vidrio», `html.light`) no se tocó. Todo
+el cambio vive en el `<style>` de `index.html`:
+
+- **Tokens de `:root`**: fondo `#000000`, rampa zinc neutra (950 `#000000` … 100 `#ededf2`), tinta
+  `#ffffff`, colores de sistema iOS (verde `#30d158`, rosa `#ff375f`, ámbar `#ffd60a`, azul `#0a84ff`),
+  tarjeta opaca `--v-fondo:#1c1c1e` sin borde, filo ni sombra, nuevo `--v-fondo-2:#2c2c2e`, `--v-blur:none`,
+  resplandor nulo y masas/grano en 0. `theme-color` a `#000000`.
+- **Claro**: el bloque `html.light` solo ganó `--v-fondo-2` y `--v-blur`, para conservar su vidrio (ya no
+  lo hereda del oscuro). Visualmente queda igual.
+- **Bloque final «OSCURO v3»** (antes de `</style>`): corrige solo en oscuro lo que traía blanco
+  translúcido a mano. Escalones: página `#000` · tarjeta `#1c1c1e` · pieza en tarjeta `#2c2c2e` · pieza
+  dentro de una fila o barra `#3a3a3c`. Las líneas de la barra de acero (`.linea select`) apilaban la
+  flecha sobre `--v-fondo`; como ahora es un color y no una imagen, ese fondo se reescribe en oscuro.
+- **Excel**: no se tocó nada de la exportación `.xlsx`; solo interfaz.
+- **Verificado** en servidor local: capítulos Mampostería y Acero (tarjeta, fila, barra, croquis, campos) en
+  oscuro; en claro, el vidrio y el blur siguen igual.
+- **Sin verificar**: el capítulo Concreto · Columnas no se recorrió pantalla por pantalla; los estados de
+  hover (los bordes pasan a transparente en oscuro) tampoco.

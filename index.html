@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#15161b">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="STICK QUANTITY">
@@ -23,7 +23,8 @@
 <script>try{if(localStorage.getItem('stick:tema')==='claro')document.documentElement.classList.add('light')}catch(e){}</script>
 <style>
 /* ============================================================
-   STICK QUANTITY — sistema visual STICK v2 «Campo y Vidrio» en CSS puro
+   STICK QUANTITY — sistema visual STICK en CSS puro
+   v3: oscuro «Negro puro» (2026-11-14) · claro «Campo y Vidrio»
    Rector: STICK_UI_SYSTEM.md. No hay color de fondo: hay un CAMPO.
    ============================================================ */
 :root{
@@ -33,14 +34,15 @@
      usa el esquema del teléfono. Declararlo hace que el popup salga oscuro. */
   color-scheme:dark;
 
-  /* Rampa grafito — mismos nombres que la escala zinc, valores del PORTAFOLIO */
-  --bg:#15161b; --bg-2:#1d1f26; --bg-3:#101116;
-  --zinc-950:#15161b; --zinc-900:#1d1f26; --zinc-850:#21242e; --zinc-800:#2a2e39;
-  --zinc-750:#333743; --zinc-700:#3c404c; --zinc-650:#464a57; --zinc-600:#565a66;
-  --zinc-550:#676b78; --zinc-500:#797d8a; --zinc-450:#9397a3; --zinc-400:#adb0bb;
-  --zinc-350:#babdc8; --zinc-300:#c9ccd6; --zinc-200:#dfe1e8; --zinc-100:#eef0f4;
-  --tinta:#f7f8fa; --contratinta:#15161b;
-  --emerald:#34d399; --rose:#fb7185; --amber:#fbbf24; --amber-250:#fddf6e; --sky:#38bdf8;
+  /* v3 «Negro puro» (STICK UI SYSTEM, 2026-11-14) en OSCURO: negro real, grises neutros de sistema
+     de Apple y colores de sistema de iOS. Mismos nombres que la escala zinc; el claro no cambió. */
+  --bg:#000000; --bg-2:#000000; --bg-3:#000000;
+  --zinc-950:#000000; --zinc-900:#1c1c1e; --zinc-850:#242426; --zinc-800:#2c2c2e;
+  --zinc-750:#343436; --zinc-700:#3a3a3c; --zinc-650:#444446; --zinc-600:#58585c;
+  --zinc-550:#6c6c70; --zinc-500:#8e8e93; --zinc-450:#a1a1a6; --zinc-400:#b4b4b9;
+  --zinc-350:#c1c1c6; --zinc-300:#cfcfd4; --zinc-200:#e0e0e5; --zinc-100:#ededf2;
+  --tinta:#ffffff; --contratinta:#000000;
+  --emerald:#30d158; --rose:#ff375f; --amber:#ffd60a; --amber-250:#fddf6e; --sky:#0a84ff;
   --font:'Century Gothic','AppleGothic','Trebuchet MS',system-ui,-apple-system,sans-serif;
 
   /* Tres curvas, y solo tres */
@@ -51,28 +53,30 @@
      animacion de UI vive bajo 300ms; esto le pone NUMEROS a cada gesto
      para que un hover no dure lo mismo que un panel. */
   --t-toque:140ms; --t-hover:180ms; --t-menu:220ms; --t-panel:300ms; --t-lienzo:420ms;
-  /* Resplandor de signo — el mismo lenguaje que .gain/.loss (§2.1). */
-  --glow-gain:0 0 6px rgba(52,211,153,.55);
-  --glow-loss:0 0 6px rgba(251,113,133,.5);
-  --glow-amber:0 0 6px rgba(251,191,36,.5);
+  /* v3: en oscuro las cifras van planas, sin resplandor (sombra nula, no `none`, para que las
+     transiciones no salten). El claro conserva el suyo. */
+  --glow-gain:0 0 0 transparent;
+  --glow-loss:0 0 0 transparent;
+  --glow-amber:0 0 0 transparent;
 
-  /* Vidrio liquido */
-  --v-fondo:linear-gradient(148deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,.028) 44%,rgba(255,255,255,.055) 100%);
-  --v-borde:rgba(255,255,255,.11);
-  --v-blur:blur(16px) saturate(175%);
-  --v-filo:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.045),
-           inset 1px 0 0 rgba(255,255,255,.05),inset -1px 0 0 rgba(255,255,255,.05);
-  --v-sombra:0 22px 60px -26px rgba(0,0,0,.85);
-  --linea:rgba(255,255,255,.10); --linea-fuerte:rgba(255,255,255,.26);
+  /* v3: en oscuro la tarjeta es una placa opaca #1c1c1e sin borde, filo ni sombra (como Wallet).
+     Los nombres --v-* se conservan porque todo el CSS los consume; el claro trae su vidrio. */
+  --v-fondo:#1c1c1e;
+  --v-fondo-2:#2c2c2e;                 /* superficie dentro de otra superficie */
+  --v-borde:transparent;
+  --v-blur:none;
+  --v-filo:0 0 0 0 transparent;
+  --v-sombra:0 0 0 0 transparent;
+  --linea:rgba(84,84,88,.55); --linea-fuerte:rgba(120,120,128,.60);
 
   /* Flecha del <select>: una sola, para que todos los desplegables de la app
      —los de arriba y los de dentro de una tarjeta— se vean iguales */
   --flecha:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
 
-  /* Masas del campo */
-  --masa-1:hsl(214 22% 62% / .30); --masa-2:hsl(32 30% 64% / .22);
-  --masa-3:hsl(28 16% 58% / .20);  --masa-4:hsl(196 18% 60% / .18);
-  --masa-op:.55; --grano-op:.045;
+  /* Masas del campo: en oscuro no hay campo (no se pintan ni se animan, ver al final) */
+  --masa-1:hsl(220 8% 62% / .26); --masa-2:hsl(30 8% 64% / .18);
+  --masa-3:hsl(30 6% 58% / .16);  --masa-4:hsl(200 8% 60% / .16);
+  --masa-op:0; --grano-op:0;
 }
 
 /* ── MODO CLARO (obligatorio en toda app de la familia — §10) ── */
@@ -87,6 +91,8 @@ html.light{
   --emerald:#059669; --rose:#e11d48; --amber:#d97706; --amber-250:#92400e; --sky:#0284c7;
 
   --v-fondo:linear-gradient(148deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.62) 44%,rgba(255,255,255,.78) 100%);
+  --v-fondo-2:rgba(255,255,255,.70);
+  --v-blur:blur(16px) saturate(175%);
   --v-borde:rgba(21,22,27,.10);
   --v-filo:inset 0 1px 0 rgba(255,255,255,.90),inset 0 -1px 0 rgba(21,22,27,.045),
            inset 1px 0 0 rgba(255,255,255,.55),inset -1px 0 0 rgba(21,22,27,.03);
@@ -623,6 +629,57 @@ footer.foot{max-width:1120px;margin:0 auto;padding:0 18px 40px;
   min-height:100vh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:16px;
 }
+/* ════════════════════════════════════════════════════════════════════
+   OSCURO v3 «Negro puro» (2026-11-24, desde STICK UI SYSTEM §25)
+   Los tokens de :root ya hacen casi todo; esto corrige las piezas que
+   traían un blanco translúcido escrito a mano (sobre negro real se
+   volvían casi invisibles). Solo en oscuro: el claro no se toca.
+   Escalones: página #000 · tarjeta #1c1c1e · pieza en tarjeta #2c2c2e ·
+   pieza dentro de esa pieza (fila, barra) #3a3a3c.
+   ════════════════════════════════════════════════════════════════════ */
+html:not(.light){color-scheme:dark}
+html:not(.light) .masa,html:not(.light) .grano{display:none}
+html:not(.light) .campo{background:#000}
+html:not(.light) select option,html:not(.light) select optgroup{background-color:#1c1c1e}
+html:not(.light) .btn-primary{box-shadow:none}
+html:not(.light) .toast{background:#2c2c2e;box-shadow:none}
+html:not(.light) .brand-mark{background:#1c1c1e;border-color:transparent;box-shadow:none}
+html:not(.light) .btn-danger{background:rgba(255,69,58,.14);border-color:transparent}
+html:not(.light) .note{background:rgba(255,214,10,.10);border-color:transparent}
+
+/* Piezas sueltas sobre la página (capítulos, tandas) = placa de tarjeta */
+html:not(.light) .chip:not(.on){background:var(--v-fondo);border-color:transparent}
+html:not(.light) .chip.soon{border:1px dashed var(--linea)}
+html:not(.light) .tandas .chip.nueva{border:1px dashed var(--linea)}
+
+/* Piezas dentro de una tarjeta = un escalón más de gris */
+html:not(.light) .card .chip:not(.on),
+html:not(.light) .card .field input,html:not(.light) .card .field select,
+html:not(.light) .card .seg,html:not(.light) .card .btn-secondary,html:not(.light) .card .btn-icon,
+html:not(.light) .card .row,html:not(.light) .card .stat,html:not(.light) .card .hero,
+html:not(.light) .card .fig,html:not(.light) .card .barra,html:not(.light) .card .croquis,
+html:not(.light) .card .btn-espejo{background-color:var(--v-fondo-2);border-color:transparent}
+html:not(.light) .field input:focus,html:not(.light) .field select:focus{background-color:#3a3a3c;box-shadow:none;border-color:transparent}
+html:not(.light) .hero{border-color:transparent;background-image:none}
+html:not(.light) .row-foot{border-top-color:var(--linea)}
+html:not(.light) .formas{border-left-color:var(--linea)}
+html:not(.light) .fig.on,html:not(.light) .card .fig.on{background-color:#3a3a3c;border-color:var(--linea-fuerte)}
+html:not(.light) .barra.on,html:not(.light) .card .barra.on{border-color:var(--linea-fuerte)}
+
+/* Piezas dentro de una fila o una barra (que ya son #2c2c2e) = #3a3a3c */
+html:not(.light) .row .field input,html:not(.light) .row .field select,
+html:not(.light) .row .seg,html:not(.light) .row .btn-icon,html:not(.light) .row .btn-espejo,
+html:not(.light) .row .row-idx,
+html:not(.light) .barra .field input,html:not(.light) .barra .field select,
+html:not(.light) .barra .btn-espejo,html:not(.light) .barra .btn-icon,html:not(.light) .barra .croquis,
+html:not(.light) .barra .linea input,html:not(.light) .barra .linea select{background-color:#3a3a3c;border-color:transparent}
+html:not(.light) .row .field input:focus,html:not(.light) .row .field select:focus,
+html:not(.light) .barra .field input:focus,html:not(.light) .barra .field select:focus,
+html:not(.light) .barra .linea input:focus,html:not(.light) .barra .linea select:focus{background-color:#444446}
+/* El desplegable de la línea apilaba la flecha sobre --v-fondo: ahora es un color, no una imagen */
+html:not(.light) .linea select{background-image:var(--flecha);background-size:auto;background-position:right 10px center}
+html:not(.light) .barra .btn-espejo.on,html:not(.light) .card .btn-espejo.on{background-color:var(--tinta);color:var(--contratinta)}
+html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)}
 </style>
 </head>
 <body>
