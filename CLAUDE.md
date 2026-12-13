@@ -1,5 +1,27 @@
 # STICK QUANTITY — Bitácora del proyecto
 
+## Estado actual (resumen al 2026-12-13)
+**Qué es:** Calculadora web de cantidades de obra (mampostería, concreto de columnas con formaleta y acero de refuerzo con despiece, croquis y exportación `.xlsx`). Funciona sin servidor ni build desde un único `index.html` con datos en `localStorage`.
+**Versión y fecha:** `v1.15.0` según `CLAUDE.md` (`v1.13.0` en el pie de `index.html`); último cambio el `2026-11-24`, commit `bf15123` (`style: modo oscuro v3 «Negro puro» del STICK UI SYSTEM`).
+**Dónde está cada cosa:**
+- `index.html`: aplicación completa (estilos, catálogos, cálculo, UI y exportador `.xlsx`/`.json`); se prueba abriéndola en navegador o por servidor HTTP local.
+- Despliegue en GitHub Pages (`https://zafirosad.github.io/STICK-QUANTITY/`): repo público `ZafiroSad/STICK-QUANTITY` (rama `main`, raíz `/`); respaldo manual vía `gh api -X POST repos/ZafiroSad/STICK-QUANTITY/pages/builds`.
+- `LOGO.png`, `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon-512.png` y `tools/gen-favicon.ps1`: identidad visual y generación del favicon 64×64 para Safari.
+- `README.md` y `CLAUDE.md`: documentación pública, advertencias técnicas y bitácora completa.
+**Decisiones vigentes que no se re-litigan:**
+- HTML autónomo sin build ni backend; persistencia en `localStorage` por capítulo (`stick-quantity-v1`, `stick-quantity-columnas-v1`, `stick-quantity-acero-v1`) y respaldo `.json` conjunto de los tres.
+- UI en CSS puro sin navegación inferior: tema oscuro v3 «Negro puro» (`#000000` / `#1c1c1e`, sin blur) y claro v2 «Campo y Vidrio» (`html.light`).
+- Acero: tarjeta por elemento con barras de distintas figuras, `geomAce()` como fuente única para croquis y `.xlsx`, ganchos y estribos sin cálculo automático, y `type="text"` (`inputmode="decimal"`) para coma decimal.
+- Exportación `.xlsx` basada en la cartilla real del LOTE 23: fórmulas vivas, croquis vectoriales `custGeom`, cabecera única inmovilizada, avisos de traslapo y celdas calculadas en gris `D9D9D9`.
+- Formaleta en piezas (no m²) cubierta por hiladas uniformes con castigo `PENA_ANCHO`; mensaje de WhatsApp copiable por partes (concreto y/o formaleta) y sin emojis.
+**Pendientes:**
+- Migración a Supabase + Vercel con login, jerarquía por obra, paso de las tres claves `localStorage` a tablas, y definir si el repo sigue público o migra a React+Vite.
+- Capítulos por hacer: concreto de vigas y losas, pañete/revoque y pisos/enchapes.
+- Acero: traslapos manuales (NSR-10 C.12), faltan figuras de más de dos dobleces y definir si el consolidado combina sobrantes entre tandas.
+- Catálogos sin verificar contra proveedores: ladrilleras locales (y aparejos distintos al de soga), formaletas (alturas cortas de remate, camisa circular, accesorios).
+- Verificar en oscuro v3 el capítulo Concreto · Columnas y los estados `:hover`, y evaluar soporte PWA.
+> Resumen hecho con AGY y revisado por Claude Code (2026-12-13). El historial completo sigue debajo: buscar con Grep, no leerlo entero.
+
 ## Pantalla de carga unificada (2026-08-24)
 
 Regla del Señor Stick: **todas las apps de la familia comparten la misma animación de carga**, la de
@@ -45,14 +67,14 @@ capítulo (concreto, acero, pañete, pisos). Repositorio **público** — es la 
 familia Stick pensada para ser útil a cualquier persona en obra, no solo al Señor Stick.
 
 ## Ubicación
-`C:\Users\kevin\Documents\KEVIN\02. WORK\03. STICK INDUSTRIES\01. STICK SUITE\07. STICK QUANTITY\`
+`C:\Users\kevin\Documents\KEVIN\05. STICK INDUSTRIES\01. STICK SUITE\07. STICK QUANTITY\`
 
 - Repositorio: `ZafiroSad/STICK-QUANTITY` (público)
 - Despliegue: GitHub Pages — https://zafirosad.github.io/STICK-QUANTITY/
 - Rama `main`, carpeta raíz `/`, build legacy (mismo patrón que STICK FIT).
 - **Publicado y verificado en vivo el 2026-08-06** (HTTP 200, 41.305 bytes, favicon 200).
 
-## Estado actual — v1.15.0 (Mampostería + Concreto de columnas + Acero)
+## Estado (detalle) — v1.15.0 (Mampostería + Concreto de columnas + Acero)
 
 ### Figura en Z (2026-10-06)
 
