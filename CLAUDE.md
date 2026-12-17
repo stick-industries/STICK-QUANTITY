@@ -796,3 +796,7 @@ el cambio vive en el `<style>` de `index.html`:
   oscuro; en claro, el vidrio y el blur siguen igual.
 - **Sin verificar**: el capítulo Concreto · Columnas no se recorrió pantalla por pantalla; los estados de
   hover (los bordes pasan a transparente en oscuro) tampoco.
+
+
+## 2026-12-17 — Mudanza a stick-industries
+El repo pasó a la organización `stick-industries` (orden del Señor Stick: todo lo de GitHub Pages va ahí). Dirección nueva: **https://stick-industries.github.io/STICK-QUANTITY/**; la vieja (zafirosad.github.io) redirige desde un repo-aviso en ZafiroSad que no se borra. `origin` local: `https://github.com/stick-industries/STICK-QUANTITY.git`.
