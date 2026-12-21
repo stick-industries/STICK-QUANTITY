@@ -266,10 +266,7 @@ header.topbar{
 }
 .topbar-inner{display:flex;align-items:center;justify-content:space-between;
   gap:14px;padding:0 20px 20px;max-width:1120px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-mark{width:34px;height:34px;border-radius:14px;border:1px solid var(--v-borde);
-  background:linear-gradient(145deg,#27272a,#131316);display:flex;align-items:center;
-  justify-content:center;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.flecha{width:58px;height:20px;flex:none;color:var(--tinta)}
 main{max-width:1120px;margin:0 auto;padding:0 20px 120px;display:flex;flex-direction:column;gap:22px}
 @media (min-width:640px){ .btn-tema{width:36px;height:36px} .btn-icon{width:36px;height:36px} }
 
@@ -617,7 +614,6 @@ html:not(.light){color-scheme:dark}
 html:not(.light) select option,html:not(.light) select optgroup{background-color:#2b2c2c}
 html:not(.light) .btn-primary{box-shadow:none}
 html:not(.light) .toast{background:var(--v-solido);box-shadow:none}
-html:not(.light) .brand-mark{background:var(--v-solido);border-color:transparent;box-shadow:none}
 html:not(.light) .btn-danger{background:rgba(255,69,58,.14);border-color:transparent}
 html:not(.light) .note{background:rgba(255,214,10,.10);border-color:transparent}
 
@@ -672,29 +668,8 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
-      <div class="brand-mark">
-        <!-- Marca oficial: geometria medida de LOGO.png (caja del glifo 961x859).
-             El hueco vertical se recorta con mascara para que se vea el fondo del tile. -->
-        <svg width="18" height="16" viewBox="0 0 961 859" aria-hidden="true">
-          <mask id="qmark">
-            <rect x="-20" y="-20" width="1001" height="899" fill="#fff"/>
-            <rect x="369" y="-20" width="134" height="899" fill="#000"/>
-          </mask>
-          <g mask="url(#qmark)" fill="#ffffff">
-            <rect x="269" y="0"   width="268" height="132" rx="66"/>
-            <rect x="77"  y="182" width="595" height="132" rx="66"/>
-            <rect x="195" y="364" width="766" height="132" rx="66"/>
-            <rect x="0"   y="546" width="796" height="132" rx="66"/>
-            <rect x="269" y="728" width="370" height="132" rx="66"/>
-          </g>
-        </svg>
-      </div>
-      <div style="min-width:0">
-        <p style="font-size:13px;font-weight:800;color:var(--tinta);letter-spacing:-.01em;line-height:1.1">STICK QUANTITY</p>
-        <p style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--zinc-500);margin-top:3px">Cantidades de obra</p>
-      </div>
-    </div>
+    <!-- §7: a la izquierda solo la flecha de la marca -->
+    <svg class="flecha" viewBox="0 0 1600 542" role="img" aria-label="STICK INDUSTRIES" fill="currentColor"><path d="M0 69.4C320 1.6 672 0 992 0L1600 0L878.2 541.8L1412.8 70L0 70Z"/></svg>
     <div style="display:flex;gap:8px;align-items:center">
       <!-- Modo claro: obligatorio en toda app de la familia (STICK_UI_SYSTEM.md §10) -->
       <button class="btn-tema" id="btnTema" title="Modo claro" aria-label="Alternar modo claro">
@@ -3359,7 +3334,7 @@ function zipStore(archivos){
 /* Logo de 96 px remuestreado de LOGO.png. Va incrustado para que el
    .xlsx salga con la marca sin depender de archivos externos. */
 const LOGO_B64 =
-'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';
+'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';
 
 /* ── Armado de la hoja ──────────────────────────────────── */
 const xmlEsc = s => String(s ?? '').replace(/[&<>"']/g, m =>
