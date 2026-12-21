@@ -3,7 +3,7 @@
 Calculadora de **cantidades de obra**. Aplicación web de un solo archivo, sin dependencias ni
 servidor: se abre en el navegador y funciona también sin conexión una vez cargada.
 
-**En línea:** https://zafirosad.github.io/STICK-QUANTITY/
+**En línea:** https://stick-industries.github.io/STICK-QUANTITY/
 
 ---
 

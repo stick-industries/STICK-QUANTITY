@@ -24,7 +24,7 @@
 **Versión y fecha:** `v1.16.0` (ver arriba); último cambio el `2026-11-24`, commit `bf15123` (`style: modo oscuro v3 «Negro puro» del STICK UI SYSTEM`).
 **Dónde está cada cosa:**
 - `index.html`: aplicación completa (estilos, catálogos, cálculo, UI y exportador `.xlsx`/`.json`); se prueba abriéndola en navegador o por servidor HTTP local.
-- Despliegue en GitHub Pages (`https://zafirosad.github.io/STICK-QUANTITY/`): repo público `ZafiroSad/STICK-QUANTITY` (rama `main`, raíz `/`); respaldo manual vía `gh api -X POST repos/ZafiroSad/STICK-QUANTITY/pages/builds`.
+- Despliegue en GitHub Pages (`https://stick-industries.github.io/STICK-QUANTITY/`): repo público `stick-industries/STICK-QUANTITY` (rama `main`, raíz `/`); respaldo manual vía `gh api -X POST repos/stick-industries/STICK-QUANTITY/pages/builds`.
 - `LOGO.png`, `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon-512.png` y `tools/gen-favicon.ps1`: identidad visual y generación del favicon 64×64 para Safari.
 - `README.md` y `CLAUDE.md`: documentación pública, advertencias técnicas y bitácora completa.
 **Decisiones vigentes que no se re-litigan:**
@@ -89,7 +89,7 @@ familia Stick pensada para ser útil a cualquier persona en obra, no solo al Se�
 `C:\Users\kevin\Documents\KEVIN\05. STICK INDUSTRIES\01. STICK SUITE\07. STICK QUANTITY\`
 
 - Repositorio: `ZafiroSad/STICK-QUANTITY` (público)
-- Despliegue: GitHub Pages — https://zafirosad.github.io/STICK-QUANTITY/
+- Despliegue: GitHub Pages — https://stick-industries.github.io/STICK-QUANTITY/
 - Rama `main`, carpeta raíz `/`, build legacy (mismo patrón que STICK FIT).
 - **Publicado y verificado en vivo el 2026-08-06** (HTTP 200, 41.305 bytes, favicon 200).
 
