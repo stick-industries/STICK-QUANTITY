@@ -1,6 +1,6 @@
 # STICK QUANTITY — Bitácora del proyecto
 
-## v1.17.0 — vista de iPad y computador (UI SYSTEM §5.5, 2026-12-21) — local, sin publicar
+## v1.17.0 — vista de iPad y computador (UI SYSTEM §5.5, 2026-12-21) — publicada con su visto bueno
 - **El celular no cambia.** Desde 768 px los márgenes laterales pasan a 32 px.
 - **Desde 1024 px** el ancho sube de 1120 a 1440 px y cada capítulo se parte en dos:
   - Parámetros y lista (`.cap-principal`) ocupan 8 de 12 columnas.
