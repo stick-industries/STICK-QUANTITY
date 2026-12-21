@@ -7,7 +7,7 @@
 - La barra del teléfono toma el color del modo claro. El pie decía v1.13.0; ahora v1.16.0.
 - **Verificado** en local a 320, 375 y 1280 px: cancelar y confirmar cada borrado, guardar y restaurar un respaldo; sin errores de consola. Columnas revisado en oscuro grafito. Falta un iPhone real.
 - Los capítulos siguen arriba, sin dock (decisión vigente).
-- **Ícono para iOS (`?v=8`, 2026-12-21, sin publicar):** con los íconos del iPhone en modo oscuro, iOS cambiaba el grafito por su degradado casi negro (`#1E1E1E` → `#101010`). La `?v=7` (RGBA con filo) no lo resolvió. Ahora el fondo lleva una textura muy fina (±9 tonos, bloques de 2 px) hecha con `icono_ios.py` (STICK UI SYSTEM, `nucleo/marca`). Este dibujo se probó en la pantalla de inicio de su iPhone: el fondo queda en grafito parejo. **Si se regenera el ícono, volver a pasarlo por ahí.** Falta publicarlo y que él reinstale la app. Archivo: `apple-touch-icon.png`, desde `icon-512.png`.
+- **Ícono para iOS (`?v=8`, publicado el 2026-12-21 con su visto bueno):** con los íconos del iPhone en modo oscuro, iOS cambiaba el grafito por su degradado casi negro (`#1E1E1E` → `#101010`). La `?v=7` (RGBA con filo) no lo resolvió. Ahora el fondo lleva una textura muy fina (±9 tonos, bloques de 2 px) hecha con `icono_ios.py` (STICK UI SYSTEM, `nucleo/marca`). Este dibujo se probó en la pantalla de inicio de su iPhone: el fondo queda en grafito parejo. **Si se regenera el ícono, volver a pasarlo por ahí.** Falta que él reinstale la app. Archivo: `apple-touch-icon.png`, desde `icon-512.png`.
 
 ## Fondo grafito STICK (UI SYSTEM v6, 2026-12-20) — manda sobre lo anterior
 - **Regla del Señor Stick:** `#1E1F1F`, el fondo del logo de STICK INDUSTRIES, es el fondo de la app en oscuro **y el de su
