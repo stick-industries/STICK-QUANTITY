@@ -20,6 +20,6 @@ function New-Icono($size, $zoom, $nombre) {
 }
 
 New-Icono 512 1.0 "icon-512.png"
-New-Icono 180 1.0 "apple-touch-icon.png"
+# apple-touch-icon.png NO sale de aqui: se hace con icono_ios.py (STICK UI SYSTEM, nucleo/marca) desde icon-512.png
 New-Icono 64 1.7 "favicon.png"
 $logo.Dispose()
