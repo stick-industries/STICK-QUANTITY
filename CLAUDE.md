@@ -1,5 +1,10 @@
 # STICK QUANTITY — Bitácora del proyecto
 
+## Fondo grafito STICK (UI SYSTEM v6, 2026-12-20) — manda sobre lo anterior
+- **Regla del Señor Stick:** `#1E1F1F`, el fondo del logo de STICK INDUSTRIES, es el fondo de la app en oscuro **y el de su
+  ícono**. Claro: `#F4F4F2`. Tarjetas de vidrio neutro con radio 14 px, en los dos modos. Sin luces ni masas en el fondo.
+- Hecho en la rama local `grafito-stick`; **sin publicar** hasta su visto bueno.
+
 ## Estado actual (resumen al 2026-12-13)
 **Qué es:** Calculadora web de cantidades de obra (mampostería, concreto de columnas con formaleta y acero de refuerzo con despiece, croquis y exportación `.xlsx`). Funciona sin servidor ni build desde un único `index.html` con datos en `localStorage`.
 **Versión y fecha:** `v1.15.0` según `CLAUDE.md` (`v1.13.0` en el pie de `index.html`); último cambio el `2026-11-24`, commit `bf15123` (`style: modo oscuro v3 «Negro puro» del STICK UI SYSTEM`).
