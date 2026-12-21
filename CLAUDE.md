@@ -3,7 +3,7 @@
 ## Fondo grafito STICK (UI SYSTEM v6, 2026-12-20) — manda sobre lo anterior
 - **Regla del Señor Stick:** `#1E1F1F`, el fondo del logo de STICK INDUSTRIES, es el fondo de la app en oscuro **y el de su
   ícono**. Claro: `#F4F4F2`. Tarjetas de vidrio neutro con radio 14 px, en los dos modos. Sin luces ni masas en el fondo.
-- Hecho en la rama local `grafito-stick`; **sin publicar** hasta su visto bueno.
+- **Publicado el 2026-12-20**, con su visto bueno, y revisado en línea.
 
 ## Estado actual (resumen al 2026-12-13)
 **Qué es:** Calculadora web de cantidades de obra (mampostería, concreto de columnas con formaleta y acero de refuerzo con despiece, croquis y exportación `.xlsx`). Funciona sin servidor ni build desde un único `index.html` con datos en `localStorage`.
