@@ -1,5 +1,13 @@
 # STICK QUANTITY — Bitácora del proyecto
 
+## v1.16.0 — ajustes en hoja (UI SYSTEM §11, 2026-12-21)
+**Publicado el 2026-12-21** con el visto bueno del Señor Stick.
+- **Cabecera de cinco botones a tres:** copiar, exportar y Ajustes. El tema y el respaldo (guardar y restaurar) pasaron a la hoja de Ajustes, que además avisa que todo vive solo en este navegador. Sin cuenta, la abre un botón y no un avatar.
+- **Sin ventanas del navegador:** las cinco confirmaciones (vaciar muros, columnas o tanda, eliminar tanda y restaurar) usan `STICK.confirmar()`. La hoja es copia de `nucleo/movimiento/sin-react/hoja.js` y `hoja.css`.
+- La barra del teléfono toma el color del modo claro. El pie decía v1.13.0; ahora v1.16.0.
+- **Verificado** en local a 320, 375 y 1280 px: cancelar y confirmar cada borrado, guardar y restaurar un respaldo; sin errores de consola. Columnas revisado en oscuro grafito. Falta un iPhone real.
+- Los capítulos siguen arriba, sin dock (decisión vigente).
+
 ## Fondo grafito STICK (UI SYSTEM v6, 2026-12-20) — manda sobre lo anterior
 - **Regla del Señor Stick:** `#1E1F1F`, el fondo del logo de STICK INDUSTRIES, es el fondo de la app en oscuro **y el de su
   ícono**. Claro: `#F4F4F2`. Tarjetas de vidrio neutro con radio 14 px, en los dos modos. Sin luces ni masas en el fondo.
@@ -13,7 +21,7 @@
 
 ## Estado actual (resumen al 2026-12-13)
 **Qué es:** Calculadora web de cantidades de obra (mampostería, concreto de columnas con formaleta y acero de refuerzo con despiece, croquis y exportación `.xlsx`). Funciona sin servidor ni build desde un único `index.html` con datos en `localStorage`.
-**Versión y fecha:** `v1.15.0` según `CLAUDE.md` (`v1.13.0` en el pie de `index.html`); último cambio el `2026-11-24`, commit `bf15123` (`style: modo oscuro v3 «Negro puro» del STICK UI SYSTEM`).
+**Versión y fecha:** `v1.16.0` (ver arriba); último cambio el `2026-11-24`, commit `bf15123` (`style: modo oscuro v3 «Negro puro» del STICK UI SYSTEM`).
 **Dónde está cada cosa:**
 - `index.html`: aplicación completa (estilos, catálogos, cálculo, UI y exportador `.xlsx`/`.json`); se prueba abriéndola en navegador o por servidor HTTP local.
 - Despliegue en GitHub Pages (`https://zafirosad.github.io/STICK-QUANTITY/`): repo público `ZafiroSad/STICK-QUANTITY` (rama `main`, raíz `/`); respaldo manual vía `gh api -X POST repos/ZafiroSad/STICK-QUANTITY/pages/builds`.
@@ -30,7 +38,7 @@
 - Capítulos por hacer: concreto de vigas y losas, pañete/revoque y pisos/enchapes.
 - Acero: traslapos manuales (NSR-10 C.12), faltan figuras de más de dos dobleces y definir si el consolidado combina sobrantes entre tandas.
 - Catálogos sin verificar contra proveedores: ladrilleras locales (y aparejos distintos al de soga), formaletas (alturas cortas de remate, camisa circular, accesorios).
-- Verificar en oscuro v3 el capítulo Concreto · Columnas y los estados `:hover`, y evaluar soporte PWA.
+- Evaluar soporte PWA (abrir sin conexión).
 > Resumen hecho con AGY y revisado por Claude Code (2026-12-13). El historial completo sigue debajo: buscar con Grep, no leerlo entero.
 
 ## Pantalla de carga unificada (2026-08-24)
