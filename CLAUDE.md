@@ -1,5 +1,15 @@
 # STICK QUANTITY — Bitácora del proyecto
 
+## v1.17.0 — vista de iPad y computador (UI SYSTEM §5.5, 2026-12-21) — local, sin publicar
+- **El celular no cambia.** Desde 768 px los márgenes laterales pasan a 32 px.
+- **Desde 1024 px** el ancho sube de 1120 a 1440 px y cada capítulo se parte en dos:
+  - Parámetros y lista (`.cap-principal`) ocupan 8 de 12 columnas.
+  - El **resumen** (`.cap-resumen`, lo que se pide) ocupa las otras 4. Queda a la vista mientras se llenan los datos.
+- **En esa columna angosta:** el bloque principal se apila (cifra arriba, dato secundario debajo) y las cuatro cifras van en 2 × 2.
+- **Cómo funciona:** el contenedor de cada capítulo (`.vista-cap`) lo sigue mostrando u ocultando el JS con `style.display`. Por eso la rejilla se aplica con `.vista-cap:not([style*="none"])` y `!important`.
+- Todo el CSS está en el bloque «Vista de iPad y computador», al final del `<style>`.
+- **Verificado en local** (`localhost:8731`, sin datos propios): medido en 375, 768, 820, 1024, 1180, 1440 y 1920 px, en los tres capítulos, sin desborde horizontal y sin errores de consola. Capturas a 1024, 1180 y 1440 px, en oscuro y en claro.
+
 ## v1.16.0 — ajustes en hoja (UI SYSTEM §11, 2026-12-21)
 **Publicado el 2026-12-21** con el visto bueno del Señor Stick.
 - **Cabecera de cinco botones a tres:** copiar, exportar y Ajustes. El tema y el respaldo (guardar y restaurar) pasaron a la hoja de Ajustes, que además avisa que todo vive solo en este navegador. Sin cuenta, la abre un botón y no un avatar.

@@ -687,6 +687,29 @@ html:not(.light) .linea select{background-image:var(--flecha);background-size:au
 html:not(.light) .barra .btn-espejo.on,html:not(.light) .card .btn-espejo.on{background-color:var(--tinta);color:var(--contratinta)}
 html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)}
 @media (max-width:900px){ .card{background:var(--v-solido);backdrop-filter:none;-webkit-backdrop-filter:none} }  /* en el celular, opaca */
+
+/* ── Vista de iPad y computador (UI SYSTEM §5.5, v1.17.0) ─────────────
+   El celular no cambia. Desde 768 px, 32 px a los lados. Desde 1024 px el ancho
+   sube de 1120 a 1440 px y cada capítulo se parte: parámetros y lista en 8 de 12
+   columnas, y el resumen (lo que se pide) en las otras 4, a la vista mientras se
+   llenan los datos. El contenedor del capítulo lo muestra u oculta el JS con
+   style.display; por eso la rejilla solo se aplica cuando no está en «none». */
+.cap-principal{display:flex;flex-direction:column;gap:22px;min-width:0}
+.cap-resumen{min-width:0}
+@media (min-width:768px){
+  .topbar-inner,main{padding-left:32px;padding-right:32px}
+}
+@media (min-width:1024px){
+  .topbar-inner,main,footer.foot{max-width:1440px}
+  .vista-cap:not([style*="none"]){display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;align-items:start}
+  .vista-cap>.cap-principal{grid-column:1/9}
+  .vista-cap>.cap-resumen{grid-column:9/13}
+  .cap-resumen .g-stats{grid-template-columns:1fr 1fr}
+  .cap-resumen .section-head{flex-wrap:wrap;row-gap:10px}
+  /* En la columna angosta el bloque principal se apila: cifra arriba y el dato secundario debajo, a la izquierda */
+  .cap-resumen .hero{flex-direction:column;align-items:stretch;gap:14px}
+  .cap-resumen .hero>div:last-child{text-align:left!important;border-top:1px solid rgba(128,128,128,.18);padding-top:12px}
+}
 </style>
 </head>
 <body>
@@ -755,7 +778,8 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
     <div class="chip soon">Pisos <span>Pronto</span></div>
   </div>
 
-<div id="vistaMamposteria" style="display:flex;flex-direction:column;gap:22px">
+<div id="vistaMamposteria" style="display:flex;flex-direction:column;gap:22px" class="vista-cap">
+<div class="cap-principal">
 
   <!-- Parámetros -->
   <section class="animate-rise">
@@ -868,9 +892,10 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
       </div>
     </div>
   </section>
+</div><!-- /.cap-principal -->
 
   <!-- Resumen -->
-  <section class="animate-rise" style="animation-delay:.12s">
+  <section class="animate-rise cap-resumen" style="animation-delay:.12s">
     <div class="section-head">
       <div>
         <h2 class="h2">Resumen</h2>
@@ -912,7 +937,8 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
 </div><!-- /#vistaMamposteria -->
 
 <!-- ═══════════════ CAPÍTULO: CONCRETO — COLUMNAS ═══════════════ -->
-<div id="vistaColumnas" style="display:none;flex-direction:column;gap:22px">
+<div id="vistaColumnas" style="display:none;flex-direction:column;gap:22px" class="vista-cap">
+<div class="cap-principal">
 
   <!-- Catálogo de formaletas -->
   <section class="animate-rise">
@@ -967,9 +993,10 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
       </div>
     </div>
   </section>
+</div><!-- /.cap-principal -->
 
   <!-- Resumen columnas -->
-  <section class="animate-rise" style="animation-delay:.12s">
+  <section class="animate-rise cap-resumen" style="animation-delay:.12s">
     <div class="section-head">
       <div>
         <h2 class="h2">Resumen</h2>
@@ -1039,7 +1066,8 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
 </div><!-- /#vistaColumnas -->
 
 <!-- ═══════════════ CAPÍTULO: ACERO — DESPIECE ═══════════════ -->
-<div id="vistaAcero" style="display:none;flex-direction:column;gap:22px">
+<div id="vistaAcero" style="display:none;flex-direction:column;gap:22px" class="vista-cap">
+<div class="cap-principal">
 
   <!-- Tandas: cada una es una hoja propia del Excel, como en la hoja de obra -->
   <div class="tandas no-sb" id="tandas"></div>
@@ -1106,9 +1134,10 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
       </div>
     </div>
   </section>
+</div><!-- /.cap-principal -->
 
   <!-- Resumen acero -->
-  <section class="animate-rise" style="animation-delay:.12s">
+  <section class="animate-rise cap-resumen" style="animation-delay:.12s">
     <div class="section-head">
       <div>
         <h2 class="h2">Resumen</h2>
@@ -1172,7 +1201,7 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
 
 </main>
 
-<footer class="foot">STICK QUANTITY · v1.16.0 · Familia Stick</footer>
+<footer class="foot">STICK QUANTITY · v1.17.0 · Familia Stick</footer>
 
 </div><!-- /.lienzo -->
 
