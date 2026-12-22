@@ -24,7 +24,7 @@
   ícono**. Claro: `#F4F4F2`. Tarjetas de vidrio neutro con radio 14 px, en los dos modos. Sin luces ni masas en el fondo.
 - **Publicado el 2026-12-20**, con su visto bueno, y revisado en línea.
 
-- **Logo nuevo: sección de columna, estribo con gancho y tres barras** (`LOGO.png`, íconos, `favicon.svg`, marca de la cabecera y `LOGO_B64` del Excel; `tools/gen-favicon.ps1` saca los íconos de `LOGO.png`). Elegido por el Señor Stick el 2026-12-21; regla de la familia: silueta blanca sólida como la de BUDGETS, a la mitad del lienzo. Fuente: `Downloads/logos-stick-apps/generar.py`. **Publicado el 2026-12-21.**
+- **Logo nuevo: sección de columna, estribo con gancho y tres barras** (`LOGO.png`, íconos, `favicon.svg`, marca de la cabecera y `LOGO_B64` del Excel; `tools/gen-favicon.ps1` saca los íconos de `LOGO.png`). Elegido por el Señor Stick el 2026-12-21; regla de la familia: silueta blanca sólida como la de BUDGETS, a la mitad del lienzo. Fuente: `05. STICK INDUSTRIES/99. MARCA/08. PROPUESTAS/01. LOGOS APPS/generar.py`. **Publicado el 2026-12-21.**
 
 ## Flecha en la cabecera (UI SYSTEM §6 y §7, 2026-12-21)
 - La flecha de STICK INDUSTRIES va a la izquierda de la cabecera; los controles, a la derecha. Salieron la marca y el nombre de la izquierda. Conserva sus cinco botones: no tiene centro de ajustes donde meterlos.
