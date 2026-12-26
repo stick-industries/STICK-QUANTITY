@@ -22,106 +22,95 @@
 <!-- Anti-destello: aplica el tema ANTES del primer pintado (STICK_UI_SYSTEM.md §10) -->
 <script>try{if(localStorage.getItem('stick:tema')==='claro'){document.documentElement.classList.add('light');document.querySelector('meta[name=theme-color]').content='#f4f4f2'}}catch(e){}</script>
 <style>
+/* ── LUZ sin React (STICK UI SYSTEM v7, §26) ──────────────────────────
+   Colores, fondo y letra de la familia para las apps de un solo HTML y las
+   de escritorio. Mismos valores que nucleo/luz.css. Se pega al principio de
+   los estilos; lo de cada app va después y usa estas variables, nunca un
+   color escrito a mano. `--rose`… = íconos, gráficas y rellenos;
+   `--rose-t`… = el mismo color para texto. */
+:root{
+  --T:255 255 255; --f1:rgb(38 39 39); --f2:rgb(22 23 23);
+  --tinta:#ffffff; --inv:rgb(18 19 19);
+  --gris:rgb(183 183 183); --gris-2:rgb(140 141 141);
+  --luz:rgb(244 244 244); --halo:.16; --bri:rgb(255 255 255 / .3); --velo:rgb(0 0 0 / .55);
+  --activo:radial-gradient(75% 90% at 50% 112%,var(--bri),rgb(var(--T) / .09) 75%);
+  --rose:rgb(255 69 58);     --rose-t:rgb(255 107 98);
+  --orange:rgb(255 159 10);  --orange-t:rgb(255 179 64);
+  --amber:rgb(255 214 10);   --amber-t:rgb(255 214 10);
+  --emerald:rgb(48 209 88);  --emerald-t:rgb(61 220 104);
+  --teal:rgb(64 200 224);    --teal-t:rgb(93 218 240);
+  --sky:rgb(41 151 255);     --sky-t:rgb(98 178 255);
+  --violet:rgb(191 90 242);  --violet-t:rgb(218 143 255);
+  --v-fondo:rgb(var(--T) / .06);      /* tarjeta */
+  --v-fondo-2:rgb(var(--T) / .06);    /* superficie dentro de una tarjeta */
+  --v-solido:linear-gradient(180deg,var(--f1),var(--f2));   /* lo que se monta encima */
+  --v-borde:rgb(var(--T) / .1); --v-sombra:0 0 0 0 transparent;
+  --control:rgb(var(--T) / .07);      /* botones de caja, segmentos y campos */
+  --riel:rgb(var(--T) / .13);         /* carril de una barra */
+  --linea:rgb(var(--T) / .09); --linea-fuerte:rgb(var(--T) / .22);
+  --v-radio:20px; --r-boton:16px; --r-campo:14px; --r-caja:12px; --r-hoja:30px;
+  --salida:cubic-bezier(.16,1,.3,1); --suave:cubic-bezier(.4,0,.2,1);
+  --fuente:'Century Gothic','AppleGothic','Trebuchet MS',system-ui,-apple-system,sans-serif;
+}
+html.light{
+  --T:18 19 19; --f1:rgb(250 250 249); --f2:rgb(235 235 234);
+  --tinta:rgb(18 19 19); --inv:#ffffff;
+  --gris:rgb(81 82 81); --gris-2:rgb(120 121 121);
+  --luz:rgb(104 105 104); --halo:.05; --bri:rgb(255 255 255); --velo:rgb(20 22 22 / .32);
+  --activo:radial-gradient(75% 90% at 50% 112%,#ffffff,rgb(var(--T) / .085) 80%);
+  --rose:rgb(232 40 52);     --rose-t:rgb(178 12 32);
+  --orange:rgb(226 104 0);   --orange-t:rgb(148 62 0);
+  --amber:rgb(196 142 0);    --amber-t:rgb(120 82 0);
+  --emerald:rgb(16 158 74);  --emerald-t:rgb(0 104 46);
+  --teal:rgb(0 146 158);     --teal-t:rgb(0 98 108);
+  --sky:rgb(0 110 240);      --sky-t:rgb(0 80 190);
+  --violet:rgb(138 56 236);  --violet-t:rgb(112 40 204);
+  --v-fondo:rgb(255 255 255 / .72); --v-fondo-2:rgb(var(--T) / .045);
+  --v-sombra:0 1px 2px rgb(var(--T) / .05);
+}
+html:not(.light){color-scheme:dark}
+html.light{color-scheme:light}
+/* `html` lleva el color en que termina el fondo: en el iPhone instalado, con
+   una capa abierta, asoma abajo una franja que solo pinta ese color. */
+html{background:var(--f2)}
+html:has(.hoja-fondo){background:color-mix(in srgb,rgb(0 0 0) 55%,var(--f2))}
+html.light:has(.hoja-fondo){background:color-mix(in srgb,rgb(20 22 22) 32%,var(--f2))}
+body{background:none;color:var(--tinta);font-family:var(--fuente)}
+/* 420px de más arriba y abajo por el rebote de iOS; el degradado corre solo en lo que se ve. */
+body::before{content:'';position:fixed;inset:-420px 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--f1) 420px,var(--f2) calc(100% - 420px))}
+h1,h2,h3,h4,b,strong,th{font-weight:400}
+:where(button,a,[role='button'],summary):focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+
+/* La flecha de la marca y su luz: la mueve flecha.js. */
+.flecha{position:relative;display:block;flex:none;width:58px;height:20px;color:var(--tinta)}
+.flecha svg{display:block;width:58px;height:20px;fill:currentColor;stroke:none}
+.flecha .via,.flecha .rem{position:absolute;inset:0;pointer-events:none;--u:.58px}
+.flecha .via{clip-path:inset(-20px -20px -20px 0)}
+.flecha .come{position:absolute;left:0;top:0;width:calc(34*var(--u));height:0;transform-origin:100% 50%;opacity:0}
+.flecha .come.corto{width:calc(26*var(--u))}
+.flecha .come::before,.flecha .come::after{content:'';position:absolute;left:0;right:0}
+.flecha .come::before{height:2px;top:-1px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffffff)}
+.flecha .come.corto::before{height:1.2px;top:-.6px}
+.flecha .come::after{height:18px;top:-9px;right:-9px;
+  background:radial-gradient(closest-side,rgb(255 255 255 / .95),rgb(255 255 255 / .34) 42%,transparent) right center/18px 18px no-repeat,
+    radial-gradient(100% 50% at 100% 50%,rgb(255 255 255 / .34),transparent) left center/calc(100% - 9px) 9px no-repeat}
+/* ── fin de Luz ── */
+
 /* ============================================================
-   STICK QUANTITY — sistema visual STICK en CSS puro
-   v3: oscuro «Negro puro» (2026-11-14) · claro «Campo y Vidrio»
-   Rector: STICK_UI_SYSTEM.md. No hay color de fondo: hay un CAMPO.
+   STICK QUANTITY — lo propio de la app, sobre Luz
    ============================================================ */
 :root{
-  /* El esquema del sistema. Sin esto, en Windows el navegador pinta el menú
-     desplegable NATIVO del <select> en claro y las opciones —que heredan la
-     tinta— salían blancas sobre blanco. En móvil no pasaba: la hoja del sistema
-     usa el esquema del teléfono. Declararlo hace que el popup salga oscuro. */
-  color-scheme:dark;
-
-  /* v3 «Negro puro» (STICK UI SYSTEM, 2026-11-14) en OSCURO: negro real, grises neutros de sistema
-     de Apple y colores de sistema de iOS. Mismos nombres que la escala zinc; el claro no cambió. */
-  --bg:#1e1f1f; --bg-2:#252626; --bg-3:#191a1a;
-  --zinc-950:#000000; --zinc-900:#272828; --zinc-850:#2e2f2f; --zinc-800:#3a3b3b;
-  --zinc-750:#424343; --zinc-700:#4a4b4b; --zinc-650:#545555; --zinc-600:#6c6d6d;
-  --zinc-550:#828383; --zinc-500:#9c9d9d; --zinc-450:#a9aaaa; --zinc-400:#b4b4b9;
-  --zinc-350:#c1c1c6; --zinc-300:#cfcfd4; --zinc-200:#e0e0e5; --zinc-100:#ededf2;
-  --tinta:#ffffff; --contratinta:#000000;
-  --emerald:#30d158; --rose:#ff375f; --amber:#ffd60a; --amber-250:#fddf6e; --sky:#0a84ff;
-  --font:'Century Gothic','AppleGothic','Trebuchet MS',system-ui,-apple-system,sans-serif;
-
-  /* Tres curvas, y solo tres */
-  --ease:cubic-bezier(.16,1,.3,1);      /* = --salida */
-  --suave:cubic-bezier(.4,0,.2,1);
-  --resorte:cubic-bezier(.34,1.56,.64,1);
-  /* Presupuesto de duracion por gesto (STICK_UI_SYSTEM.md §2.9) — toda
-     animacion de UI vive bajo 300ms; esto le pone NUMEROS a cada gesto
-     para que un hover no dure lo mismo que un panel. */
-  --t-toque:140ms; --t-hover:180ms; --t-menu:220ms; --t-panel:300ms; --t-lienzo:420ms;
-  /* v3: en oscuro las cifras van planas, sin resplandor (sombra nula, no `none`, para que las
-     transiciones no salten). El claro conserva el suyo. */
-  --glow-gain:0 0 0 transparent;
-  --glow-loss:0 0 0 transparent;
-  --glow-amber:0 0 0 transparent;
-
-  /* v6 «Grafito STICK»: tarjeta de vidrio con tinte neutro sobre el grafito del logo (#1E1F1F).
-     La capa gris va como degradado: un color suelto solo vale en la última capa. */
-  --v-radio:14px;  /* radio de tarjeta en toda la familia */
-  --v-fondo:linear-gradient(rgba(128,128,128,.10),rgba(128,128,128,.10)),linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.015) 100%);
-  --v-fondo-2:rgba(255,255,255,.085);                 /* superficie dentro de otra superficie */
-  --v-solido:linear-gradient(180deg,#2b2c2c 0%,#252626 100%);  /* lo mismo, opaco */
-  --v-borde:rgba(255,255,255,.09);
-  --v-blur:blur(18px) saturate(130%);
-  --v-filo:inset 0 1px 0 0 rgba(255,255,255,.13);
-  --v-sombra:0 26px 60px -34px rgba(0,0,0,.95);
-  --linea:rgba(255,255,255,.085); --linea-fuerte:rgba(255,255,255,.18);
-
-  --gris:#9c9d9d; --peligro:var(--rose); --falta:var(--amber);   /* los pide la hoja (§11) */
-
-  /* Flecha del <select>: una sola, para que todos los desplegables de la app
-     —los de arriba y los de dentro de una tarjeta— se vean iguales */
-  --flecha:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-
-}
-
-/* ── MODO CLARO (obligatorio en toda app de la familia — §10) ── */
-html.light{
-  color-scheme:light;
-  --bg:#f4f4f2; --bg-2:#fafaf9; --bg-3:#eaeae7;
-  --zinc-950:#ffffff; --zinc-900:#f5f5f3; --zinc-850:#ededeb; --zinc-800:#e4e4e1;
-  --zinc-750:#dadad7; --zinc-700:#d0d0cd; --zinc-650:#c1c5cf; --zinc-600:#9ba0ad;
-  --zinc-550:#878d9b; --zinc-500:#6f7583; --zinc-450:#5d6270; --zinc-400:#4b505d;
-  --zinc-350:#434854; --zinc-300:#383d48; --zinc-200:#2a2e39; --zinc-100:#1d1f26;
-  --tinta:#15161b; --contratinta:#ffffff;
-  --emerald:#059669; --rose:#e11d48; --amber:#d97706; --amber-250:#92400e; --sky:#0284c7;
-
-  --v-fondo:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,.82) 100%);
-  --v-fondo-2:rgba(255,255,255,.70);
-  --v-blur:blur(18px) saturate(130%);
-  --v-solido:linear-gradient(180deg,#ffffff 0%,#fafaf9 100%);
-  --v-borde:rgba(21,22,27,.08);
-  --v-filo:inset 0 1px 0 0 rgba(255,255,255,.9);
-  --v-sombra:0 22px 50px -32px rgba(20,22,30,.45);
-  --linea:rgba(21,22,27,.10); --linea-fuerte:rgba(21,22,27,.24);
-  --gris:#6f7583;
-
-  --glow-gain:0 0 5px rgba(5,150,105,.3);
-  --glow-loss:0 0 5px rgba(225,29,72,.28);
-  --glow-amber:0 0 5px rgba(180,120,10,.32);
+  --t-toque:140ms; --t-hover:180ms; --t-menu:220ms; --t-panel:300ms;   /* §2.9: cuánto dura cada gesto */
+  /* Flecha de los desplegables: una sola para todos. */
+  --flecha:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='rgb(150,151,151)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);font-family:var(--font);-webkit-text-size-adjust:100%;text-size-adjust:100%;
-  touch-action:manipulation}
-body{
-  background:var(--bg);color:var(--zinc-100);font-family:var(--font);
-  -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;
-}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+body{-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
 
-/* ── EL CAMPO — lo que sustituye al fondo plano ── */
-/* v6: color plano. Las .masa y el .grano que haya en el marcado quedan sin estilo a propósito. */
-.campo{position:fixed;inset:-420px 0;z-index:0;pointer-events:none;background:var(--bg)}
 .lienzo{position:relative;z-index:1}
-
-/* ── VIDRIO LIQUIDO ── */
-.vidrio{position:relative;background:var(--v-fondo);
-  backdrop-filter:var(--v-blur);-webkit-backdrop-filter:var(--v-blur);
-  border:1px solid var(--v-borde);box-shadow:var(--v-filo),var(--v-sombra)}
 
 button,input,select,textarea{font-family:inherit}
 /* Safari en iOS hace zoom automatico al enfocar un campo cuya fuente mida
@@ -131,8 +120,8 @@ button,input,select,textarea{font-family:inherit}
 }
 ::-webkit-scrollbar{width:4px;height:4px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--zinc-700);border-radius:99px}
-::-webkit-scrollbar-thumb:hover{background:var(--zinc-600)}
+::-webkit-scrollbar-thumb{background:var(--linea-fuerte);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--gris-2)}
 .no-sb::-webkit-scrollbar{display:none}
 .no-sb{-ms-overflow-style:none;scrollbar-width:none}
 .num{font-variant-numeric:tabular-nums}
@@ -141,83 +130,61 @@ button,input,select,textarea{font-family:inherit}
 @keyframes fade-in{from{opacity:0;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes item{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.animate-fade-in{animation:fade-in .25s var(--ease) both}
-.animate-rise{animation:rise .40s var(--ease) both}
-.animate-item{animation:item .38s var(--ease) both}
+.animate-fade-in{animation:fade-in .25s var(--salida) both}
+.animate-rise{animation:rise .40s var(--salida) both}
+.animate-item{animation:item .38s var(--salida) both}
 
 /* ── Tarjetas ── */
 .card{
-  background:var(--v-fondo);backdrop-filter:var(--v-blur);-webkit-backdrop-filter:var(--v-blur);
-  border-radius:var(--v-radio);border:1px solid var(--v-borde);
-  box-shadow:var(--v-filo),var(--v-sombra);
-  transition:border-color .45s var(--ease),box-shadow .45s var(--ease),transform .45s var(--ease);
+  background:var(--v-fondo);border-radius:var(--v-radio);box-shadow:var(--v-sombra);
+  transition:background var(--t-hover) var(--suave);
 }
 
-
-
 /* ── Texto ── */
-.h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--tinta)}
-.h2{font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--tinta)}
-.h3{font-size:15px;font-weight:700;color:var(--tinta)}
-.label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--zinc-500)}
-.label-mono{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--zinc-400)}
-.sub{font-size:13px;color:var(--zinc-400);line-height:1.5}
-.muted{color:var(--zinc-500);font-size:12px;line-height:1.5}
-.dim{color:var(--zinc-600)}
+.h1{font-size:26px;letter-spacing:-.02em;color:var(--tinta)}
+.h2{font-size:19px;letter-spacing:-.01em;color:var(--tinta)}
+.h3{font-size:15.5px;letter-spacing:-.01em;color:var(--tinta)}
+.label,.label-mono{font-size:12.5px;color:var(--gris)}
+
+.sub{font-size:13px;color:var(--gris);line-height:1.5}
+.muted{color:var(--gris);font-size:12px;line-height:1.5}
+.dim{color:var(--gris)}
 
 /* ── Botones ── */
 .btn-primary{
-  background:var(--tinta);color:var(--contratinta);border:none;border-radius:999px;padding:13px 22px;
-  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.10em;cursor:pointer;
-  box-shadow:0 8px 26px -12px rgba(0,0,0,.8);
-  transition:transform .35s var(--resorte),background .2s var(--suave),box-shadow .35s var(--suave);
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:var(--r-campo);
+  background:var(--tinta);color:var(--inv);font-size:13.5px;font-weight:700;cursor:pointer;transition:opacity var(--t-hover) var(--suave),transform var(--t-toque) var(--salida);
 }
 
-.btn-primary:active{transform:translateY(-1px) scale(.985);box-shadow:none}
+.btn-primary:active{transform:scale(.985)}
 .btn-secondary{
-  background:var(--v-fondo);backdrop-filter:var(--v-blur);-webkit-backdrop-filter:var(--v-blur);
-  color:var(--zinc-200);border:1px solid var(--v-borde);box-shadow:var(--v-filo);
-  border-radius:999px;padding:11px 18px;font-size:12px;font-weight:700;cursor:pointer;
-  transition:transform .35s var(--resorte),border-color .25s var(--suave),box-shadow .35s var(--suave);
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:var(--r-campo);
+  background:rgb(var(--T) / .08);color:var(--tinta);font-size:13px;cursor:pointer;transition:background var(--t-hover) var(--suave),transform var(--t-toque) var(--salida);
 }
 
-.btn-secondary:active{transform:translateY(0) scale(.985)}
+.btn-secondary:active{transform:scale(.985)}
 .btn-danger{
-  background:rgba(251,113,133,.08);color:var(--rose);border:1px solid rgba(251,113,133,.20);
-  border-radius:999px;padding:11px 20px;font-size:12px;font-weight:700;cursor:pointer;
-  transition:background .2s ease,transform .2s var(--ease);
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:var(--r-campo);
+  background:color-mix(in srgb,var(--rose) 14%,transparent);color:var(--rose-t);font-size:13px;cursor:pointer;transition:background var(--t-hover) var(--suave);
 }
 
 .btn-danger:active{transform:scale(.97)}
 .btn-icon{
-  width:40px;height:40px;border-radius:999px;background:var(--v-fondo);
-  backdrop-filter:var(--v-blur);-webkit-backdrop-filter:var(--v-blur);
-  border:1px solid var(--v-borde);box-shadow:var(--v-filo);color:var(--zinc-500);cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;
-  transition:color .3s var(--suave),border-color .3s var(--suave),transform .35s var(--resorte);flex:none;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;padding:0;border:0;
+  border-radius:var(--r-caja);background:var(--control);color:var(--tinta);cursor:pointer;transition:background var(--t-hover) var(--suave),transform var(--t-toque) var(--salida);
 }
 
-
-.btn-icon:active{transform:scale(.93)}
+.btn-icon::after{content:"";position:absolute;inset:-3px}  /* 44px táctiles */
+.btn-icon:active{transform:scale(.94)}
 
 /* ── Formularios ── */
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field>label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--zinc-500)}
+.field>label{font-size:12.5px;color:var(--gris)}
 .field input,.field select{
-  width:100%;background:rgba(255,255,255,.045);border:1px solid var(--v-borde);border-radius:999px;
-  padding:11px 18px;font-size:14px;font-weight:600;color:var(--tinta);outline:none;
-  font-variant-numeric:tabular-nums;
-  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+  width:100%;min-height:46px;padding:0 16px;border:0;border-radius:var(--r-campo);background-color:rgb(var(--T) / .06);color:var(--tinta);outline:none;
+  font-size:14px;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px transparent;transition:background-color var(--t-hover),box-shadow var(--t-hover);
 }
-.field input:focus,.field select:focus{
-  border-color:var(--linea-fuerte);background-color:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(255,255,255,.07);
-}
-/* background-COLOR, no el atajo: el atajo borraba la flecha del <select> */
-html.light .field input,html.light .field select{background-color:rgba(255,255,255,.80)}
-html.light .field input:focus,html.light .field select:focus{background-color:#fff;box-shadow:0 0 0 3px rgba(21,22,27,.06)}
+.field input:focus,.field select:focus{background-color:rgb(var(--T) / .09);box-shadow:inset 0 0 0 1px var(--linea-fuerte)}
 .field select{cursor:pointer;appearance:none;-webkit-appearance:none;
   background-image:var(--flecha);
   background-repeat:no-repeat;background-position:right 16px center;padding-right:38px}
@@ -225,24 +192,22 @@ html.light .field input:focus,html.light .field select:focus{background-color:#f
 /* Las opciones del menú desplegable. En el escritorio ese menú lo pinta el
    sistema, no la página: si no se le dan fondo y color propios, en Windows
    quedaban blancas sobre blanco. Vale para TODOS los <select> de la app. */
-select option,select optgroup{background-color:var(--bg-2);color:var(--tinta)}
-html.light select option,html.light select optgroup{background-color:#fff;color:var(--tinta)}
-.field input::placeholder{color:var(--zinc-600);font-weight:500}
+select option,select optgroup{background-color:var(--f1);color:var(--tinta)}
+
+.field input::placeholder,.linea input::placeholder,.row-name::placeholder{color:var(--gris);opacity:1}
 input[type=number]{-moz-appearance:textfield}
 input[type=number]::-webkit-outer-spin-button,
 input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
 /* ── Segmented control (modo de la fila) ── */
-.seg{display:inline-flex;background:rgba(255,255,255,.045);border:1px solid var(--v-borde);
-  border-radius:999px;padding:3px;gap:3px}
-html.light .seg{background:rgba(255,255,255,.70)}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--control)}
+
 .seg button{
-  background:transparent;border:none;color:var(--zinc-500);cursor:pointer;
-  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
-  padding:7px 13px;border-radius:999px;transition:all .2s var(--ease);white-space:nowrap;
+  position:relative;min-height:34px;padding:0 13px;border:0;border-radius:9px;background:none;color:var(--gris);font-size:12.5px;cursor:pointer;white-space:nowrap;transition:color var(--t-menu) var(--suave);
 }
 
-.seg button.on{background:var(--tinta);color:var(--contratinta)}
+.seg button.on,.chip.on{background:var(--activo);color:var(--tinta)}
+.seg button.on::after,.chip.on::after,.fig.on::after,.btn-espejo.on::after{content:"";position:absolute;left:30%;right:30%;bottom:0;height:2px;border-radius:2px;background:var(--tinta)}
 
 /* ── Shell ── */
 /* El header ya NO es una barra sticky con superficie y borde propios: flota
@@ -255,76 +220,74 @@ header.topbar{
 }
 .topbar-inner{display:flex;align-items:center;justify-content:space-between;
   gap:14px;padding:0 20px 20px;max-width:1120px;margin:0 auto}
-.flecha{width:58px;height:20px;flex:none;color:var(--tinta)}
-main{max-width:1120px;margin:0 auto;padding:0 20px 120px;display:flex;flex-direction:column;gap:22px}
-@media (min-width:640px){ .topbar .btn-icon{width:36px;height:36px} }
 
-/* ── Hoja inferior (§11), versión sin React: va con hoja.js ───────────
-   La app define: --tinta, --linea, --v-solido, --v-fondo-2, --v-borde,
-   --v-radio, --gris (texto secundario), --peligro y --falta. */
+main{max-width:1120px;margin:0 auto;padding:0 20px 120px;display:flex;flex-direction:column;gap:22px}
+
+/* ── Hoja (§11), versión sin React: va con hoja.js y con luz.css ────── */
 body.bloqueado{overflow:hidden}
-.hoja-fondo{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;
-  background:rgba(0,0,0,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-html.light .hoja-fondo{background:rgba(21,22,27,.40)}
-.hoja{display:flex;flex-direction:column;width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow:hidden;outline:none;
-  background:var(--v-solido);border:1px solid var(--v-borde);border-bottom:0;border-radius:var(--v-radio) var(--v-radio) 0 0;
-  box-shadow:0 -20px 60px rgba(0,0,0,.45);color:var(--tinta)}
+.hoja-fondo{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:8px;background:var(--velo)}
+.hoja{position:relative;display:flex;flex-direction:column;width:100%;max-width:520px;max-height:calc(100dvh - 24px);overflow:hidden;outline:none;
+  border-radius:var(--r-hoja);background:var(--v-solido);box-shadow:inset 0 0 0 1px var(--v-borde),0 30px 70px -20px rgb(0 0 0 / .55);color:var(--tinta)}
+.hoja>*{position:relative;z-index:1}
+.hoja::after{content:'';position:absolute;z-index:0;left:12%;right:12%;bottom:0;height:1.6px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--luz),transparent)}
+.hoja::before{content:'';position:absolute;z-index:0;left:14%;right:14%;bottom:-30px;height:60px;pointer-events:none;opacity:var(--halo);background:radial-gradient(closest-side,var(--luz),transparent)}
 .hoja-cabeza{flex:none;padding:12px 18px 6px;touch-action:none;cursor:grab}
 .hoja-tirador{display:block;width:38px;height:4px;margin:0 auto 14px;border-radius:999px;background:var(--linea-fuerte)}
-.hoja-linea{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.hoja-titulo{margin:0;font-size:20px;line-height:32px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
-.hoja-cerrar{position:relative;display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:999px;
-  background:var(--v-fondo-2);color:var(--gris);cursor:pointer;transition:transform 140ms}
-.hoja-cerrar::after{content:'';position:absolute;inset:-6px} /* 44px táctiles */
+.hoja-linea{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hoja-titulo{margin:0;font-size:17px;line-height:1.35;font-weight:400;letter-spacing:-.01em;overflow-wrap:anywhere}
+.hoja-cerrar{position:relative;display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:0;border-radius:var(--r-caja);
+  background:var(--control);color:var(--tinta);cursor:pointer;transition:transform 140ms}
+.hoja-cerrar::after{content:'';position:absolute;inset:-3px} /* 44px táctiles */
 .hoja-cerrar:active{transform:scale(.94)}
 .hoja-cerrar svg{width:16px;height:16px;stroke-width:2}
-.hoja-cuerpo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 18px calc(28px + env(safe-area-inset-bottom))}
+.hoja-cuerpo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 18px calc(24px + env(safe-area-inset-bottom));
+  scrollbar-width:thin;scrollbar-color:var(--linea-fuerte) transparent}
 .hoja-identidad{display:flex;align-items:center;gap:12px;min-width:0}
 .hoja-identidad b{display:block;font-size:14px}
 .hoja-identidad span{display:block;margin-top:2px;font-size:12px;color:var(--gris);overflow-wrap:anywhere}
-.hoja-bloque{margin-top:18px;padding-top:14px;border-top:1px solid var(--linea)}
-.hoja-cuerpo>.hoja-bloque:first-child{margin-top:8px;padding-top:0;border-top:0}
-.hoja-rotulo{margin:0 0 8px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
-.hoja-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin:0 0 8px;padding:12px 14px;
-  border:0;border-radius:var(--v-radio);background:var(--v-fondo-2);font-family:inherit;font-size:14px;font-weight:600;
-  text-align:left;color:var(--tinta);cursor:pointer;transition:transform 140ms}
-html.light .hoja-fila,html.light .hoja-cerrar,html.light .hoja-no{background:rgba(21,22,27,.05)}
+.hoja-bloque{margin-top:24px}
+.hoja-cuerpo>.hoja-bloque:first-child{margin-top:8px}
+.hoja-rotulo{margin:0 0 10px;font-size:12.5px;font-weight:400;color:var(--gris)}
+/* Las filas seguidas forman un solo bloque con separadores. */
+.hoja-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;margin:0;padding:7px 16px;
+  border:0;border-radius:0;background:var(--v-fondo-2);font-family:inherit;font-size:13.5px;font-weight:400;
+  text-align:left;color:var(--tinta);cursor:pointer;transition:background 180ms}
+.hoja-fila+.hoja-fila{border-top:1px solid var(--linea)}
+.hoja-fila:first-child,.hoja-bloque>:not(.hoja-fila)+.hoja-fila{border-top-left-radius:var(--v-radio);border-top-right-radius:var(--v-radio)}
+.hoja-fila:last-child,.hoja-fila:has(+:not(.hoja-fila)){border-bottom-left-radius:var(--v-radio);border-bottom-right-radius:var(--v-radio)}
 .hoja-fila>span:first-child{min-width:0;overflow-wrap:anywhere}
-.hoja-fila:active{transform:scale(.985)}
-.hoja-bloque>.hoja-fila:last-child{margin-bottom:0}
-.hoja-accion{flex:none;font-size:12px;font-weight:500;color:var(--gris)}
-.hoja-accion.falta{color:var(--falta);font-weight:700}
-.hoja-fila.peligro{color:var(--peligro)}
+.hoja-fila:active{background:rgb(var(--T) / .1)}
+.hoja-accion{flex:none;font-size:12.5px;font-weight:400;color:var(--gris)}
+.hoja-accion.falta{color:var(--amber-t)}
+.hoja-fila.peligro{color:var(--rose-t)}
 .hoja-fila:disabled{opacity:.4;cursor:default}
 .hoja-texto{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--gris);white-space:pre-line;overflow-wrap:anywhere}
-.hoja-botones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
-.hoja-no,.hoja-si{min-height:46px;padding:0 14px;border:0;border-radius:999px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform 140ms}
-.hoja-no{background:var(--v-fondo-2);color:var(--tinta)}
-.hoja-si{background:color-mix(in srgb,var(--peligro) 16%,transparent);color:var(--peligro)}
+.hoja-botones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.hoja-no,.hoja-si{min-height:50px;padding:0 14px;border:0;border-radius:var(--r-boton);font-family:inherit;font-size:13.5px;font-weight:400;cursor:pointer;transition:transform 140ms}
+.hoja-no{background:rgb(var(--T) / .08);color:var(--tinta)}
+.hoja-si{background:color-mix(in srgb,var(--rose) 14%,transparent);color:var(--rose-t)}
+.hoja-si.normal{background:var(--tinta);color:var(--inv);font-weight:700}
 .hoja-no:active,.hoja-si:active{transform:scale(.97)}
 @media (min-width:560px){
   .hoja-fondo{align-items:center;padding:24px}
-  .hoja{max-height:88vh;border-bottom:1px solid var(--v-borde);border-radius:var(--v-radio)}
+  .hoja{max-width:480px;max-height:min(860px,calc(100dvh - 48px))}
 }
+/* ── fin de la hoja ── */
 
 /* ── Barra de capítulos ── */
 .chapters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
 .chip{
-  border-radius:999px;border:1px solid var(--v-borde);background:rgba(255,255,255,.045);
-  color:var(--zinc-400);font-size:11px;font-weight:700;letter-spacing:.04em;
-  padding:8px 14px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;
+  position:relative;display:inline-flex;align-items:center;gap:7px;flex:none;min-height:36px;padding:0 13px;border:0;border-radius:11px;
+  background:rgb(var(--T) / .05);color:var(--gris);font-size:12.5px;white-space:nowrap;
 }
-.chip.on{background:var(--tinta);color:var(--contratinta);border-color:transparent}
 /* Interruptores de lo que entra al mensaje: el visto se apaga, no desaparece,
    para que se vea que la opción existe y está sin marcar */
 .chip .tic{transition:opacity .2s var(--suave)}
 .chip:not(.on) .tic{opacity:.22}
-.chip.soon{color:var(--zinc-600);border-style:dashed;border-color:var(--linea)}
-.chip.soon span{font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:var(--zinc-700)}
+.chip.soon{color:var(--gris);background:none;box-shadow:inset 0 0 0 1px var(--linea)}
+.chip.soon span{font-size:11px;color:var(--gris)}
 /* Los capítulos activos son <button>: heredan fuente y reaccionan al puntero */
-button.chip{font-family:inherit;cursor:pointer;
-  transition:color .25s var(--suave),border-color .25s var(--suave),transform .35s var(--resorte)}
-
+button.chip{font-family:inherit;cursor:pointer;transition:color var(--t-hover) var(--suave),transform var(--t-toque) var(--salida)}
 
 button.chip:active{transform:scale(.97)}
 
@@ -334,8 +297,8 @@ button.chip:active{transform:scale(.97)}
 .grupo-head .muted{font-size:11px;white-space:nowrap}
 /* Rejilla en vez de flex-wrap: los anchos quedan alineados en columnas */
 .rejilla-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
-.rejilla-form .chip{justify-content:center;font-size:12px;padding:10px 8px}
-.chip .quitar{margin-left:3px;opacity:.5;font-weight:800;padding:0 2px}
+.rejilla-form .chip{justify-content:center;font-size:12.5px;min-height:40px;padding:0 8px}
+.chip .quitar{margin-left:3px;opacity:.5;font-weight:400;padding:0 2px}
 
 .fila-add{margin-top:15px;padding-top:15px;border-top:1px solid var(--linea);
   display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
@@ -351,9 +314,9 @@ button.chip:active{transform:scale(.97)}
 .lista .li{display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:10px 2px;border-bottom:1px solid var(--linea);font-size:13px}
 .lista .li:last-child{border-bottom:none}
-.lista .li span{color:var(--zinc-400);font-weight:600}
-.lista .li b{color:var(--tinta);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.aviso{color:var(--amber);font-weight:700}
+.lista .li span{color:var(--gris);font-weight:400}
+.lista .li b{color:var(--tinta);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.aviso{color:var(--amber-t);font-weight:400}
 
 /* ── Bloques ── */
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:11px}
@@ -372,16 +335,15 @@ button.chip:active{transform:scale(.97)}
 .g-custom{grid-template-columns:repeat(3,1fr)}
 
 /* Fila de muro */
-.row{background:rgba(255,255,255,.035);border:1px solid var(--v-borde);border-radius:var(--v-radio);padding:14px}
-html.light .row{background:rgba(255,255,255,.62)}
+.row{background:var(--v-fondo-2);border-radius:var(--r-boton);padding:14px}
 
 .row-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.row-idx{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.06);
-  color:var(--zinc-400);font-size:11px;font-weight:700;display:flex;align-items:center;
+.row-idx{width:26px;height:26px;border-radius:9px;background:var(--control);
+  color:var(--gris);font-size:12px;font-weight:400;display:flex;align-items:center;
   justify-content:center;flex:none;font-variant-numeric:tabular-nums}
 .row-name{flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--tinta);
-  font-size:14px;font-weight:700;letter-spacing:-.01em;padding:4px 0}
-.row-name::placeholder{color:var(--zinc-600);font-weight:600}
+  font-size:14px;font-weight:400;letter-spacing:-.01em;padding:4px 0}
+
 .row-grid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
 /* Los labels largos ("Vanos a descontar (m²)") envuelven en dos líneas: se
    alinean abajo para que los inputs de la misma fila queden a la misma altura */
@@ -395,7 +357,7 @@ html.light .row{background:rgba(255,255,255,.62)}
 /* Con 2 columnas no cabe un select largo: ocupa la línea entera */
 @media (max-width:719px){.row-grid .ancho-2{grid-column:span 2}}
 .row-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.05);flex-wrap:wrap}
+  margin-top:12px;padding-top:11px;border-top:1px solid var(--linea);flex-wrap:wrap}
 /* En móvil el nombre del muro comparte línea solo con el índice y la X;
    el selector de modo baja a una línea propia a ancho completo. */
 @media (max-width:560px){
@@ -406,38 +368,32 @@ html.light .row{background:rgba(255,255,255,.62)}
 }
 
 /* Resumen */
-.stat{background:rgba(255,255,255,.035);border:1px solid var(--v-borde);border-radius:var(--v-radio);padding:14px 15px}
-html.light .stat{background:rgba(255,255,255,.62)}
-.stat .k{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--zinc-500)}
-.stat .v{font-size:22px;font-weight:800;color:var(--tinta);letter-spacing:-.02em;
+.stat{background:var(--v-fondo-2);border-radius:var(--r-boton);padding:14px 15px}
+
+.stat .k{font-size:12px;color:var(--gris)}
+.stat .v{font-size:22px;font-weight:400;color:var(--tinta);letter-spacing:-.02em;
   font-variant-numeric:tabular-nums;margin-top:6px;line-height:1.1}
-.stat .u{font-size:11px;font-weight:700;color:var(--zinc-500);margin-left:4px}
+.stat .u{font-size:11px;font-weight:400;color:var(--gris);margin-left:4px}
 /* Línea secundaria de una tarjeta de resumen (p. ej. tableros de madera) */
-.stat .s{font-size:10.5px;font-weight:600;color:var(--zinc-500);margin-top:6px;line-height:1.4}
+.stat .s{font-size:10.5px;font-weight:400;color:var(--gris);margin-top:6px;line-height:1.4}
 .g-stats{grid-template-columns:1fr 1fr}
 @media (min-width:820px){.g-stats{grid-template-columns:repeat(4,1fr)}}
-.hero{
-  border-radius:18px;padding:18px 20px;border:1px solid rgba(255,255,255,.10);
-  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap
-}
-.hero .v{font-size:38px;font-weight:800;color:var(--tinta);letter-spacing:-.03em;
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:var(--v-radio);background:var(--v-fondo-2)}
+/* Lo que manda en la pantalla lleva la línea de luz abajo. */
+.hero::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1.6px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--luz),transparent)}
+.hero::before{content:"";position:absolute;left:14%;right:14%;bottom:-30px;height:60px;pointer-events:none;opacity:var(--halo);background:radial-gradient(closest-side,var(--luz),transparent)}
+.hero .v{font-size:38px;font-weight:400;color:var(--tinta);letter-spacing:-.03em;
   font-variant-numeric:tabular-nums;line-height:1}
-.note{
-  border-radius:14px;border:1px solid rgba(251,191,36,.16);background:rgba(251,191,36,.05);
-  padding:12px 14px;font-size:11.5px;line-height:1.6;color:var(--zinc-400)
-}
-.note b{color:var(--amber-250);font-weight:700}
+.note{border-radius:var(--r-boton);background:color-mix(in srgb,var(--amber) 10%,transparent);padding:12px 14px;font-size:12px;line-height:1.6;color:var(--gris)}
+.note b{color:var(--amber-t)}
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:45;  /* bajo el velo de la hoja */
-  background:var(--v-fondo);backdrop-filter:var(--v-blur);-webkit-backdrop-filter:var(--v-blur);
-  border:1px solid var(--v-borde);box-shadow:var(--v-filo),var(--v-sombra);border-radius:999px;
-  padding:11px 20px;font-size:12px;font-weight:700;color:var(--tinta);
-  box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;
-  transition:opacity .25s var(--ease),transform .25s var(--ease);
+  background:var(--v-solido);border-radius:var(--r-boton);padding:12px 18px;font-size:13px;color:var(--tinta);
+  box-shadow:inset 0 0 0 1px var(--v-borde),0 18px 40px -14px rgb(0 0 0 / .5);opacity:0;pointer-events:none;
+  transition:opacity .25s var(--salida),transform .25s var(--salida);
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
-.empty{text-align:center;padding:34px 18px;color:var(--zinc-600);font-size:13px}
+.empty{text-align:center;padding:34px 18px;color:var(--gris);font-size:13px}
 
 /* ── Capítulo Acero: la figura de la barra se escoge tocando el dibujo ──
    Se prefirió el dibujo al texto porque en obra la figura se reconoce de
@@ -447,24 +403,21 @@ html.light .stat{background:rgba(255,255,255,.62)}
 /* Segunda tira, solo para el estribo: cuadrado, forma C o forma S. Va sangrada
    y más baja que la de figuras para que se lea como lo que es, un sub-selector. */
 .formas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:-4px 0 12px;
-  padding-left:14px;border-left:2px solid var(--v-borde)}
-.formas .fig{border-radius:15px;padding:6px 6px 5px}
+  padding-left:14px;border-left:2px solid var(--linea)}
+.formas .fig{border-radius:14px;padding:6px 6px 8px}
 .formas .fig svg{max-width:104px}
 @media (max-width:520px){.formas{grid-template-columns:repeat(3,1fr);padding-left:9px}}
 .fig{
-  background:rgba(255,255,255,.035);border:1px solid var(--v-borde);border-radius:18px;
-  padding:9px 6px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
-  font-family:inherit;
-  transition:border-color .25s var(--suave),background .25s var(--suave),transform .35s var(--resorte);
+  position:relative;background:rgb(var(--T) / .05);border:0;border-radius:var(--r-boton);
+  padding:9px 6px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-family:inherit;transition:background var(--t-hover) var(--suave),transform var(--t-toque) var(--salida);
 }
-html.light .fig{background:rgba(255,255,255,.62)}
 
 .fig:active{transform:scale(.98)}
-.fig svg{width:100%;height:auto;max-width:132px;color:var(--zinc-500);display:block}
-.fig b{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
-  color:var(--zinc-500);text-align:center;line-height:1.35}
-.fig.on{border-color:var(--linea-fuerte);background:rgba(255,255,255,.10)}
-html.light .fig.on{background:#fff}
+.fig svg{width:100%;height:auto;max-width:132px;color:var(--gris);display:block}
+.fig b{font-size:11px;color:color-mix(in srgb,var(--gris) 50%,var(--tinta));text-align:center;line-height:1.35}
+.fig.on{background:var(--activo)}
+
 .fig.on svg{color:var(--tinta)}
 .fig.on b{color:var(--tinta)}
 /* ── Tandas del despiece ──
@@ -472,43 +425,40 @@ html.light .fig.on{background:#fff}
    pestañas, y al exportar cada una vuelve a ser su propia hoja. */
 .tandas{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;align-items:center}
 .tandas .chip{white-space:nowrap}
-.tandas .chip.nueva{border-style:dashed;color:var(--zinc-400)}
-.tandas .chip .x{margin-left:2px;opacity:.55;font-weight:800;font-size:13px;line-height:1;
+.tandas .chip.nueva{background:none;box-shadow:inset 0 0 0 1px var(--linea);color:var(--gris)}
+.tandas .chip .x{margin-left:2px;opacity:.75;font-weight:400;font-size:13px;line-height:1;
   padding:0 1px;border-radius:999px}
 
-.tandas .chip .n{font-size:9px;font-weight:700;opacity:.55;letter-spacing:.06em}
+.tandas .chip .n{font-size:11px;font-weight:400;}
 /* Croquis acotado: el dibujo a escala de ESTA barra, con sus medidas.
    No es el ícono del selector — se redibuja con lo que se escribe. */
-.croquis{margin-top:12px;border:1px solid var(--v-borde);border-radius:18px;
-  background:rgba(255,255,255,.025);padding:8px 12px 6px}
-html.light .croquis{background:rgba(255,255,255,.55)}
+.croquis{margin-top:12px;border-radius:var(--r-boton);background:rgb(var(--T) / .04);padding:8px 12px 6px}
+
 /* Tope de ancho: sin él, en pantalla ancha el croquis se estira y con él
    crecen los textos de las cotas, que quedan más grandes que los del formulario */
 .croquis svg{width:100%;height:auto;display:block;max-width:600px;margin:0 auto;
   color:var(--tinta);font-family:inherit;overflow:visible}
 .croquis .pie{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  font-size:10px;font-weight:600;color:var(--zinc-600);letter-spacing:.02em;margin-top:2px}
+  font-size:10px;font-weight:400;color:color-mix(in srgb,var(--gris) 50%,var(--tinta));margin-top:2px}
 /* ── Barras dentro de la tarjeta ──
    La tarjeta es el ELEMENTO —la viga V-101— y adentro van sus barras, cada
    una con su figura y sus medidas. Cerrada, una barra es un renglón con su
    diagrama pequeñito, su figura y su longitud; abierta, despliega el selector
    de figura, los campos y el croquis acotado. Cada barra es una fila del Excel. */
 .barras{margin-top:12px;display:flex;flex-direction:column;gap:8px}
-.barra{border:1px solid var(--v-borde);border-radius:18px;background:rgba(255,255,255,.025);
-  padding:7px 12px 10px;transition:border-color .25s var(--suave),background .25s var(--suave)}
-html.light .barra{background:rgba(255,255,255,.55)}
-.barra.on{border-color:var(--linea-fuerte);background:rgba(255,255,255,.055)}
-html.light .barra.on{background:rgba(255,255,255,.80)}
+.barra{border-radius:var(--r-boton);background:rgb(var(--T) / .04);padding:7px 12px 10px;transition:background var(--t-menu) var(--suave)}
+
+.barra.on{background:rgb(var(--T) / .06);box-shadow:inset 0 0 0 1px var(--linea)}
+
 .barra-cab{display:flex;align-items:center;gap:11px;width:100%;padding:5px 2px;
   background:none;border:0;cursor:pointer;color:var(--tinta);font-family:inherit;text-align:left}
-.barra-cab .mini{flex:none;width:52px;height:26px;color:var(--zinc-300)}
+.barra-cab .mini{flex:none;width:52px;height:26px;color:var(--tinta)}
 .barra-cab .mini svg{display:block;width:100%;height:100%}
-.barra-fig{font-size:12px;font-weight:800;letter-spacing:-.01em}
-.barra-med{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--zinc-450);
+.barra-fig{font-size:12px;font-weight:400;letter-spacing:-.01em}
+.barra-med{margin-left:auto;font-size:11.5px;font-weight:400;color:var(--gris);
   font-variant-numeric:tabular-nums}
-.barra-alerta{font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
-  color:var(--amber);border:1px solid rgba(251,191,36,.30);border-radius:999px;padding:3px 8px}
-.barra-cab .chev{flex:none;color:var(--zinc-500);transition:transform .3s var(--ease)}
+.barra-alerta{font-size:11px;color:var(--amber-t);background:color-mix(in srgb,var(--amber) 14%,transparent);border-radius:8px;padding:3px 8px}
+.barra-cab .chev{flex:none;color:var(--gris);transition:transform .3s var(--salida)}
 .barra.on .chev{transform:rotate(180deg)}
 .barra-cuerpo{padding:6px 0 0}
 .barra .linea{margin:8px 0 0}
@@ -517,34 +467,24 @@ html.light .barra.on{background:rgba(255,255,255,.80)}
 .barras .lineas-cab{padding:2px 15px 0}
 .lineas-cab,.linea{display:grid;gap:8px;align-items:center;
   grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.1fr) 30px}
-.lineas-cab{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;
-  color:var(--zinc-600);padding:0 2px 6px}
+.lineas-cab{font-size:11.5px;color:var(--gris);padding:0 2px 6px}
 .linea{margin-bottom:7px}
 .linea input,.linea select{
-  width:100%;background:var(--v-fondo);border:1px solid var(--v-borde);border-radius:999px;
-  padding:9px 13px;color:var(--tinta);font-family:inherit;font-size:12.5px;font-weight:600;
-  outline:none;transition:border-color .2s var(--suave)}
-/* El desplegable de la línea llevaba el control nativo: en Windows salía con el
-   fondo del sistema y la tinta clara encima. Misma píldora y misma flecha que
-   los de arriba —es como se ve en el teléfono—, con el vidrio de fondo. */
+  width:100%;min-height:40px;padding:0 13px;border:0;border-radius:12px;background-color:rgb(var(--T) / .06);color:var(--tinta);
+  font-family:inherit;font-size:13px;outline:none;box-shadow:inset 0 0 0 1px transparent;transition:background-color var(--t-hover),box-shadow var(--t-hover)}
+/* Misma flecha que los desplegables de arriba. */
 .linea select{cursor:pointer;appearance:none;-webkit-appearance:none;
-  background-image:var(--flecha),var(--v-fondo);
-  background-repeat:no-repeat,no-repeat;
-  background-position:right 10px center,0 0;
-  background-size:auto,cover;
-  padding-right:28px}
-.linea input:focus,.linea select:focus{border-color:var(--linea-fuerte)}
-.linea input::placeholder{color:var(--zinc-600)}
-.linea .li-cant{font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.linea .li-res{font-size:11px;font-weight:700;color:var(--zinc-500);text-align:right;
+  background-image:var(--flecha);background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.linea input:focus,.linea select:focus{background-color:rgb(var(--T) / .09);box-shadow:inset 0 0 0 1px var(--linea-fuerte)}
+.linea .li-cant{font-variant-numeric:tabular-nums;}
+.linea .li-res{font-size:11px;font-weight:400;color:var(--gris);text-align:right;
   font-variant-numeric:tabular-nums;padding-right:2px}
-.linea .li-res b{color:var(--tinta);font-weight:800}
+.linea .li-res b{color:var(--tinta);font-weight:400}
 .linea .li-x{justify-self:end}
 .linea .li-x:disabled{opacity:.25;cursor:default}
 .btn-linea{
-  width:100%;margin-top:3px;background:transparent;border:1px dashed var(--linea);
-  border-radius:999px;padding:8px;color:var(--zinc-500);font-family:inherit;
-  font-size:11px;font-weight:700;cursor:pointer;transition:color .2s var(--suave),border-color .2s var(--suave)}
+  width:100%;min-height:40px;margin-top:3px;background:none;border:1px dashed var(--linea-fuerte);
+  border-radius:12px;color:var(--gris);font-family:inherit;font-size:12.5px;cursor:pointer;transition:color var(--t-hover) var(--suave)}
 
 /* En móvil la línea se parte en tres renglones. Con áreas explícitas, no con
    `grid-column`: dejar que el navegador acomode lo que sobra metía la cantidad
@@ -565,45 +505,32 @@ html.light .barra.on{background:rgba(255,255,255,.80)}
 }
 /* Botón de escuadras iguales: vive en la rejilla de campos, con su misma altura */
 .btn-espejo{
-  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
-  background:var(--v-fondo);border:1px solid var(--v-borde);border-radius:999px;
-  padding:11px 13px;color:var(--zinc-400);font-family:inherit;font-size:12.5px;
-  font-weight:700;cursor:pointer;transition:all .22s var(--suave)}
-.btn-espejo.on{background:var(--tinta);color:var(--contratinta);border-color:transparent}
-
+  position:relative;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;padding:0 13px;
+  border:0;border-radius:var(--r-campo);background:rgb(var(--T) / .06);color:var(--gris);font-family:inherit;font-size:13px;
+  cursor:pointer;transition:color var(--t-hover) var(--suave)}
+.btn-espejo.on{background:var(--activo);color:var(--tinta)}
 
 /* Desglose de la longitud: 0,30 + 4,20 + 0,30 = 4,80 m */
-.desglose{font-size:11px;color:var(--zinc-500);line-height:1.5;font-variant-numeric:tabular-nums}
-.desglose b{color:var(--zinc-300);font-weight:800}
+.desglose{font-size:11px;color:var(--gris);line-height:1.5;font-variant-numeric:tabular-nums}
+.desglose b{color:var(--tinta);font-weight:400}
 .g-ace{grid-template-columns:1fr}
 @media (min-width:560px){.g-ace{grid-template-columns:1fr 1fr}}
 @media (min-width:900px){.g-ace{grid-template-columns:2fr 1fr 1fr}}
-footer.foot{max-width:1120px;margin:0 auto;padding:0 18px 40px;
-  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--zinc-700);text-align:center}
+footer.foot{max-width:1120px;margin:0 auto;padding:0 18px 40px;font-size:12px;color:var(--gris);text-align:center}
 
 /* ── Hover solo con puntero fino (STICK_UI_SYSTEM.md §7.0 bis) ──────
    En tactil el navegador dispara un hover falso al tocar y el elemento
    se queda levantado hasta que se toca otra cosa: se lee como un bug.
    Estas reglas se agrupan al final para conservar su peso de cascada. */
 @media (hover: hover) and (pointer: fine) {
-  .card.hoverable:hover{border-color:var(--linea-fuerte);
-    box-shadow:var(--v-filo),0 30px 70px -28px rgba(0,0,0,.92);transform:translateY(-3px)}
-  html.light .card.hoverable:hover{box-shadow:var(--v-filo),0 26px 56px -26px rgba(21,22,27,.34)}
-  .btn-primary:hover{background:var(--zinc-100);transform:translateY(-3px);box-shadow:0 18px 40px -16px rgba(0,0,0,.85)}
-  .btn-secondary:hover{border-color:var(--linea-fuerte);transform:translateY(-2px);box-shadow:var(--v-filo),0 18px 40px -22px rgba(0,0,0,.85)}
-  .btn-danger:hover{background:rgba(251,113,133,.16);transform:translateY(-2px)}
-  .btn-icon:hover{color:var(--tinta);border-color:var(--linea-fuerte);transform:translateY(-2px)}
-  .btn-icon.danger:hover{color:var(--rose);border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.08)}
-  .seg button:hover{color:var(--zinc-300)}
-  button.chip:hover{color:var(--zinc-200);border-color:var(--linea-fuerte);transform:translateY(-2px)}
-  button.chip.on:hover{color:var(--contratinta)}
+  .btn-primary:hover{opacity:.92}
+  .btn-secondary:hover,.btn-icon:hover{background:rgb(var(--T) / .13)}
+  .btn-danger:hover{background:color-mix(in srgb,var(--rose) 22%,transparent)}
+  .btn-icon.danger:hover{color:var(--rose-t);background:color-mix(in srgb,var(--rose) 14%,transparent)}
+  .seg button:hover,button.chip:hover,.btn-linea:hover,.btn-espejo:hover{color:var(--tinta)}
   .chip .quitar:hover{opacity:1}
-  .row:hover{border-color:rgba(82,82,91,.5)}
-  .fig:hover{border-color:var(--linea-fuerte);transform:translateY(-2px)}
-  .tandas .chip .x:hover{opacity:1;color:var(--rojo, #f87171)}
-  .btn-linea:hover{color:var(--tinta);border-color:var(--linea-fuerte)}
-  .btn-espejo:hover{border-color:var(--linea-fuerte)}
-  .btn-espejo.on:hover{color:var(--contratinta)}
+  .fig:not(.on):hover{background:rgb(var(--T) / .09)}
+  .tandas .chip .x:hover{opacity:1;color:var(--rose-t)}
 }
 
 /* ── Anillo de carga canonico (STICK_UI_SYSTEM.md §16.1) ──────────────
@@ -638,56 +565,6 @@ footer.foot{max-width:1120px;margin:0 auto;padding:0 18px 40px;
   min-height:100vh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:16px;
 }
-/* ════════════════════════════════════════════════════════════════════
-   OSCURO v6 «Grafito STICK» (2026-12-20, desde STICK UI SYSTEM §25)
-   Los tokens de :root ya hacen casi todo; esto corrige las piezas que
-   traían un blanco translúcido escrito a mano (sobre negro real se
-   volvían casi invisibles). Solo en oscuro: el claro no se toca.
-   Escalones: página #1E1F1F · tarjeta --v-fondo · pieza en tarjeta blanco al 8,5 % ·
-   pieza dentro de esa pieza (fila, barra) blanco al 14 %.
-   ════════════════════════════════════════════════════════════════════ */
-html:not(.light){color-scheme:dark}
-html:not(.light) select option,html:not(.light) select optgroup{background-color:#2b2c2c}
-html:not(.light) .btn-primary{box-shadow:none}
-html:not(.light) .toast{background:var(--v-solido);box-shadow:none}
-html:not(.light) .btn-danger{background:rgba(255,69,58,.14);border-color:transparent}
-html:not(.light) .note{background:rgba(255,214,10,.10);border-color:transparent}
-
-/* Piezas sueltas sobre la página (capítulos, tandas) = placa de tarjeta */
-html:not(.light) .chip:not(.on){background:var(--v-fondo);border-color:transparent}
-html:not(.light) .chip.soon{border:1px dashed var(--linea)}
-html:not(.light) .tandas .chip.nueva{border:1px dashed var(--linea)}
-
-/* Piezas dentro de una tarjeta = un escalón más de gris */
-html:not(.light) .card .chip:not(.on),
-html:not(.light) .card .field input,html:not(.light) .card .field select,
-html:not(.light) .card .seg,html:not(.light) .card .btn-secondary,html:not(.light) .card .btn-icon,
-html:not(.light) .card .row,html:not(.light) .card .stat,html:not(.light) .card .hero,
-html:not(.light) .card .fig,html:not(.light) .card .barra,html:not(.light) .card .croquis,
-html:not(.light) .card .btn-espejo{background-color:var(--v-fondo-2);border-color:transparent}
-html:not(.light) .field input:focus,html:not(.light) .field select:focus{background-color:rgba(255,255,255,.14);box-shadow:none;border-color:transparent}
-html:not(.light) .hero{border-color:transparent;background-image:none}
-html:not(.light) .row-foot{border-top-color:var(--linea)}
-html:not(.light) .formas{border-left-color:var(--linea)}
-html:not(.light) .fig.on,html:not(.light) .card .fig.on{background-color:rgba(255,255,255,.14);border-color:var(--linea-fuerte)}
-html:not(.light) .barra.on,html:not(.light) .card .barra.on{border-color:var(--linea-fuerte)}
-
-/* Piezas dentro de una fila o una barra = un escalón más */
-html:not(.light) .row .field input,html:not(.light) .row .field select,
-html:not(.light) .row .seg,html:not(.light) .row .btn-icon,html:not(.light) .row .btn-espejo,
-html:not(.light) .row .row-idx,
-html:not(.light) .barra .field input,html:not(.light) .barra .field select,
-html:not(.light) .barra .btn-espejo,html:not(.light) .barra .btn-icon,html:not(.light) .barra .croquis,
-html:not(.light) .barra .linea input,html:not(.light) .barra .linea select{background-color:rgba(255,255,255,.14);border-color:transparent}
-html:not(.light) .row .field input:focus,html:not(.light) .row .field select:focus,
-html:not(.light) .barra .field input:focus,html:not(.light) .barra .field select:focus,
-html:not(.light) .barra .linea input:focus,html:not(.light) .barra .linea select:focus{background-color:rgba(255,255,255,.20)}
-/* El desplegable de la línea apilaba la flecha sobre --v-fondo: ahora es un color, no una imagen */
-html:not(.light) .linea select{background-image:var(--flecha);background-size:auto;background-position:right 10px center}
-html:not(.light) .barra .btn-espejo.on,html:not(.light) .card .btn-espejo.on{background-color:var(--tinta);color:var(--contratinta)}
-html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)}
-@media (max-width:900px){ .card{background:var(--v-solido);backdrop-filter:none;-webkit-backdrop-filter:none} }  /* en el celular, opaca */
-
 /* ── Vista de iPad y computador (UI SYSTEM §5.5, v1.17.0) ─────────────
    El celular no cambia. Desde 768 px, 32 px a los lados. Desde 1024 px el ancho
    sube de 1120 a 1440 px y cada capítulo se parte: parámetros y lista en 8 de 12
@@ -708,20 +585,11 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
   .cap-resumen .section-head{flex-wrap:wrap;row-gap:10px}
   /* En la columna angosta el bloque principal se apila: cifra arriba y el dato secundario debajo, a la izquierda */
   .cap-resumen .hero{flex-direction:column;align-items:stretch;gap:14px}
-  .cap-resumen .hero>div:last-child{text-align:left!important;border-top:1px solid rgba(128,128,128,.18);padding-top:12px}
+  .cap-resumen .hero>div:last-child{text-align:left!important;border-top:1px solid var(--linea);padding-top:12px}
 }
 </style>
 </head>
 <body>
-
-<!-- El campo: cuatro masas de luz que derivan + grano. Sustituye al fondo plano. §4.0 -->
-<div class="campo" aria-hidden="true">
-  <div class="masa m1"></div>
-  <div class="masa m2"></div>
-  <div class="masa m3"></div>
-  <div class="masa m4"></div>
-  <div class="grano"></div>
-</div>
 
 <div class="lienzo">
 
@@ -848,20 +716,20 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
       </div>
 
       <!-- Ficha de la unidad -->
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.05);
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--linea);
                   display:flex;flex-wrap:wrap;gap:20px 30px;align-items:flex-end">
         <div>
           <p class="label">Medidas nominales</p>
-          <p id="fichaMedidas" class="num" style="font-size:15px;font-weight:700;color:var(--tinta);margin-top:5px">—</p>
+          <p id="fichaMedidas" class="num" style="font-size:15px;color:var(--tinta);margin-top:5px">—</p>
         </div>
         <div>
           <p class="label">Módulo con junta</p>
-          <p id="fichaModulo" class="num" style="font-size:15px;font-weight:700;color:var(--zinc-300);margin-top:5px">—</p>
+          <p id="fichaModulo" class="num" style="font-size:15px;color:var(--tinta);margin-top:5px">—</p>
         </div>
         <div>
           <p class="label">Rendimiento</p>
-          <p style="margin-top:5px"><span id="fichaUM2" class="num" style="font-size:22px;font-weight:800;color:var(--emerald)">—</span>
-            <span style="font-size:11px;font-weight:700;color:var(--zinc-500);margin-left:4px">und/m²</span></p>
+          <p style="margin-top:5px"><span id="fichaUM2" class="num" style="font-size:22px;color:var(--emerald-t)">—</span>
+            <span style="font-size:11px;color:var(--gris);margin-left:4px">und/m²</span></p>
         </div>
         <div style="flex:1;min-width:200px">
           <p id="fichaNota" class="muted" style="font-size:11px"></p>
@@ -888,7 +756,7 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
     <div class="card pad">
       <div id="filas" style="display:flex;flex-direction:column;gap:12px"></div>
       <div id="vacio" class="empty" style="display:none">
-        Sin muros todavía. Toca <b style="color:var(--zinc-400)">Agregar muro</b> para empezar.
+        Sin muros todavía. Toca <b style="color:var(--gris)">Agregar muro</b> para empezar.
       </div>
     </div>
   </section>
@@ -907,14 +775,14 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
     <div class="card pad" style="display:flex;flex-direction:column;gap:14px">
       <div class="hero">
         <div>
-          <p class="label" style="color:var(--zinc-400)">Unidades a pedir</p>
+          <p class="label" style="color:var(--gris)">Unidades a pedir</p>
           <p style="margin-top:8px"><span class="v" id="totFinal">0</span>
-            <span style="font-size:13px;font-weight:700;color:var(--zinc-400);margin-left:6px">und</span></p>
+            <span style="font-size:13px;color:var(--gris);margin-left:6px">und</span></p>
           <p class="muted" id="totDetalle" style="margin-top:7px">—</p>
         </div>
         <div style="text-align:right">
-          <p class="label" style="color:var(--zinc-400)">Unidad</p>
-          <p id="totUnidad" style="font-size:14px;font-weight:700;color:var(--tinta);margin-top:7px">—</p>
+          <p class="label" style="color:var(--gris)">Unidad</p>
+          <p id="totUnidad" style="font-size:14px;color:var(--tinta);margin-top:7px">—</p>
         </div>
       </div>
 
@@ -989,7 +857,7 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
     <div class="card pad">
       <div id="filasCol" style="display:flex;flex-direction:column;gap:12px"></div>
       <div id="vacioCol" class="empty" style="display:none">
-        Sin columnas todavía. Toca <b style="color:var(--zinc-400)">Registrar columna</b> para empezar.
+        Sin columnas todavía. Toca <b style="color:var(--gris)">Registrar columna</b> para empezar.
       </div>
     </div>
   </section>
@@ -1028,15 +896,15 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
     <div class="card pad" style="display:flex;flex-direction:column;gap:16px">
       <div class="hero">
         <div>
-          <p class="label" style="color:var(--zinc-400)">Concreto a pedir</p>
+          <p class="label" style="color:var(--gris)">Concreto a pedir</p>
           <p style="margin-top:8px"><span class="v" id="colFinal">0.00</span>
-            <span style="font-size:13px;font-weight:700;color:var(--zinc-400);margin-left:6px">m³</span></p>
+            <span style="font-size:13px;color:var(--gris);margin-left:6px">m³</span></p>
           <p class="muted" id="colDetalle" style="margin-top:7px">—</p>
         </div>
         <div style="text-align:right">
-          <p class="label" style="color:var(--zinc-400)">Formaletas a pedir</p>
-          <p style="margin-top:7px"><span class="num" id="colFormTot" style="font-size:30px;font-weight:800;color:var(--tinta)">0</span>
-            <span style="font-size:12px;font-weight:700;color:var(--zinc-500);margin-left:4px">und</span></p>
+          <p class="label" style="color:var(--gris)">Formaletas a pedir</p>
+          <p style="margin-top:7px"><span class="num" id="colFormTot" style="font-size:30px;color:var(--tinta)">0</span>
+            <span style="font-size:12px;color:var(--gris);margin-left:4px">und</span></p>
           <p class="muted" id="colFormDet" style="margin-top:6px">—</p>
         </div>
       </div>
@@ -1101,10 +969,10 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
         </div>
       </div>
       <p class="muted" style="margin-top:14px;font-size:11px">
-        La <b style="color:var(--zinc-400)">varilla comercial</b> es la que se compra: con ella se cuenta
-        cuántas piezas enteras salen de cada una. El <b style="color:var(--zinc-400)">desperdicio</b> es el
+        La <b style="color:var(--gris)">varilla comercial</b> es la que se compra: con ella se cuenta
+        cuántas piezas enteras salen de cada una. El <b style="color:var(--gris)">desperdicio</b> es el
         colchón que se le suma al peso neto. Los ganchos
-        <b style="color:var(--zinc-400)">se escriben en la tarjeta</b>, no se calculan aparte: el estribo
+        <b style="color:var(--gris)">se escriben en la tarjeta</b>, no se calculan aparte: el estribo
         tiene su campo de pata y en una barra longitudinal el gancho va sumado al tramo que lo lleva.
       </p>
     </div>
@@ -1130,7 +998,7 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
     <div class="card pad">
       <div id="filasAce" style="display:flex;flex-direction:column;gap:12px"></div>
       <div id="vacioAce" class="empty" style="display:none">
-        Sin elementos todavía. Toca <b style="color:var(--zinc-400)">Registrar elemento</b> para empezar.
+        Sin elementos todavía. Toca <b style="color:var(--gris)">Registrar elemento</b> para empezar.
       </div>
     </div>
   </section>
@@ -1157,15 +1025,15 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
     <div class="card pad" style="display:flex;flex-direction:column;gap:16px">
       <div class="hero">
         <div>
-          <p class="label" style="color:var(--zinc-400)">Acero a pedir</p>
+          <p class="label" style="color:var(--gris)">Acero a pedir</p>
           <p style="margin-top:8px"><span class="v" id="aceFinal">0.00</span>
-            <span style="font-size:13px;font-weight:700;color:var(--zinc-400);margin-left:6px">kg</span></p>
+            <span style="font-size:13px;color:var(--gris);margin-left:6px">kg</span></p>
           <p class="muted" id="aceDetalle" style="margin-top:7px">—</p>
         </div>
         <div style="text-align:right">
-          <p class="label" style="color:var(--zinc-400)">Varillas a comprar</p>
-          <p style="margin-top:7px"><span class="num" id="aceVarTot" style="font-size:30px;font-weight:800;color:var(--tinta)">0</span>
-            <span style="font-size:12px;font-weight:700;color:var(--zinc-500);margin-left:4px">und</span></p>
+          <p class="label" style="color:var(--gris)">Varillas a comprar</p>
+          <p style="margin-top:7px"><span class="num" id="aceVarTot" style="font-size:30px;color:var(--tinta)">0</span>
+            <span style="font-size:12px;color:var(--gris);margin-left:4px">und</span></p>
           <p class="muted" id="aceVarDet" style="margin-top:6px">—</p>
         </div>
       </div>
@@ -1201,12 +1069,46 @@ html:not(.light) .seg button.on{background:var(--tinta);color:var(--contratinta)
 
 </main>
 
-<footer class="foot">STICK QUANTITY · v1.17.0 · Familia Stick</footer>
+<footer class="foot">STICK QUANTITY · v1.18.0 · Familia Stick</footer>
 
 </div><!-- /.lienzo -->
 
 <div class="toast" id="toast"></div>
 
+<script>
+/* =====================================================================
+   STICK — la luz de la flecha (§7) sin React. Mismos números que Flecha.tsx.
+   STICK.flecha(document.querySelector('svg.flecha')): cada 9 s una luz sigue
+   la línea, dobla en la esquina y baja por la hoja. No corre con la página
+   oculta, con una capa abierta (body.bloqueado) ni con «menos movimiento».
+   ===================================================================== */
+(function () {
+  'use strict';
+  var U = 0.58, HOJA = 'rotate(141deg)';
+  function en(x, y, ancho, resto) { return 'translate(' + (x - ancho) * U + 'px, ' + y * U + 'px) ' + (resto || ''); }
+  function nodo(clase) { var n = document.createElement('span'); n.className = clase; return n; }
+  function flecha(svg) {
+    if (!svg) return;
+    var caja = nodo('flecha'), via = nodo('via'), rem = nodo('rem'), a = nodo('come'), b = nodo('come corto');
+    svg.replaceWith(caja); svg.removeAttribute('class');
+    via.setAttribute('aria-hidden', 'true'); rem.setAttribute('aria-hidden', 'true');
+    via.append(a); rem.append(b); caja.append(svg, via, rem);
+    function pasar() {
+      if (document.hidden || document.body.classList.contains('bloqueado') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      a.animate([{ transform: en(0, 3.4, 34), opacity: 0 }, { opacity: 1, offset: 0.25 }, { transform: en(98, 2.2, 34), opacity: 1 }],
+        { duration: 1500, easing: 'cubic-bezier(.55, .05, .85, .6)' }).onfinish = function () {
+        a.animate([{ transform: en(98, 2.2, 34, 'scaleX(1)'), opacity: 1 }, { transform: en(98, 2.2, 34, 'scaleX(.05)'), opacity: 0 }], { duration: 260, easing: 'ease-out' });
+        b.animate([{ transform: en(94, 2.4, 26, HOJA + ' scaleX(.1)'), opacity: 1 }, { transform: en(56, 33, 26, HOJA + ' scaleX(1)'), opacity: 1, offset: 0.62 },
+          { transform: en(56, 33, 26, HOJA + ' scaleX(.05)'), opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.2, .5, .4, 1)' });
+      };
+    }
+    setTimeout(function () { pasar(); setInterval(pasar, 9000); }, 1900);
+  }
+  window.STICK = window.STICK || {};
+  window.STICK.flecha = flecha;
+})();
+STICK.flecha(document.querySelector('svg.flecha'));
+</script>
 <script>
 /* ============================================================
    STICK QUANTITY — motor de cálculo
@@ -1534,10 +1436,10 @@ function pintarFilas(){
           <input data-k="descuento" type="text" inputmode="decimal" placeholder="0.00" value="${escapeHtml(f.descuento)}"></div>
       </div>
       <div class="row-foot">
-        <p class="muted num">Área neta <b style="color:var(--zinc-300)">${nf(c.neta)} m²</b>
+        <p class="muted num">Área neta <b style="color:var(--tinta)">${nf(c.neta)} m²</b>
           ${c.desc > 0 ? `<span class="dim"> · descontado ${nf(c.desc)} m²</span>` : ''}</p>
-        <p class="num" style="font-size:13px;font-weight:800;color:var(--tinta)">${ni(c.und)}
-          <span style="font-size:10px;font-weight:700;color:var(--zinc-500)">und</span></p>
+        <p class="num" style="font-size:13px;color:var(--tinta)">${ni(c.und)}
+          <span style="font-size:11px;color:var(--gris)">und</span></p>
       </div>`;
 
     // Cambio de modo
@@ -1561,9 +1463,9 @@ function pintarFilas(){
         f[inp.dataset.k] = inp.value;
         const cc = calcFila(f);
         const foot = div.querySelector('.row-foot');
-        foot.children[0].innerHTML = `Área neta <b style="color:var(--zinc-300)">${nf(cc.neta)} m²</b>` +
+        foot.children[0].innerHTML = `Área neta <b style="color:var(--tinta)">${nf(cc.neta)} m²</b>` +
           (cc.desc > 0 ? `<span class="dim"> · descontado ${nf(cc.desc)} m²</span>` : '');
-        foot.children[1].innerHTML = `${ni(cc.und)} <span style="font-size:10px;font-weight:700;color:var(--zinc-500)">und</span>`;
+        foot.children[1].innerHTML = `${ni(cc.und)} <span style="font-size:11px;color:var(--gris)">und</span>`;
         guardar(); pintarTotales();
       });
     });
@@ -1578,8 +1480,8 @@ function pintarFicha(){
   $('fichaMedidas').textContent = `${dim(u.l)} × ${dim(u.h)} × ${dim(u.a)} cm`;
   $('fichaModulo').textContent  = `${nf(u.l + j, 1)} × ${nf(u.h + j, 1)} cm`;
   $('fichaUM2').textContent     = nf(porM2(), 2);
-  $('fichaNota').innerHTML = `Cara vista <b style="color:var(--zinc-400)">${dim(u.l)} × ${dim(u.h)} cm</b>, ` +
-    `espesor de muro <b style="color:var(--zinc-400)">${dim(u.a)} cm</b>. Junta de ${nf(j, 1)} cm en horizontal y vertical.`;
+  $('fichaNota').innerHTML = `Cara vista <b style="color:var(--gris)">${dim(u.l)} × ${dim(u.h)} cm</b>, ` +
+    `espesor de muro <b style="color:var(--gris)">${dim(u.a)} cm</b>. Junta de ${nf(j, 1)} cm en horizontal y vertical.`;
   $('totUnidad').textContent = `${u.nombre} · ${dim(u.l)}×${dim(u.h)}×${dim(u.a)}`;
 }
 
@@ -1705,9 +1607,9 @@ function pintarFilasSuave(){
   estado.filas.forEach((f, i) => {
     const div = cont.children[i]; if (!div) return;
     const c = calcFila(f), foot = div.querySelector('.row-foot');
-    foot.children[0].innerHTML = `Área neta <b style="color:var(--zinc-300)">${nf(c.neta)} m²</b>` +
+    foot.children[0].innerHTML = `Área neta <b style="color:var(--tinta)">${nf(c.neta)} m²</b>` +
       (c.desc > 0 ? `<span class="dim"> · descontado ${nf(c.desc)} m²</span>` : '');
-    foot.children[1].innerHTML = `${ni(c.und)} <span style="font-size:10px;font-weight:700;color:var(--zinc-500)">und</span>`;
+    foot.children[1].innerHTML = `${ni(c.und)} <span style="font-size:11px;color:var(--gris)">und</span>`;
   });
   pintarTotales();
 }
@@ -2072,7 +1974,7 @@ function pintarChipsForm(){
 let animarTodoCol = true, animarIdCol = null;
 
 function pieCol(f, c){
-  const geo = [`Sección <b style="color:var(--zinc-300)">${nf(c.sec, 3)} m²</b>`];
+  const geo = [`Sección <b style="color:var(--tinta)">${nf(c.sec, 3)} m²</b>`];
   if (c.form){
     if (!c.form.ok) geo.push('<span class="aviso">la medida elegida no está en el catálogo</span>');
     else if (c.form.total) {
@@ -2085,10 +1987,10 @@ function pieCol(f, c){
   } else {
     geo.push('<span class="dim">formaleta no aplica a esta sección</span>');
   }
-  const res = `${nf(c.vol, 3)} <span style="font-size:10px;font-weight:700;color:var(--zinc-500)">m³</span>` +
+  const res = `${nf(c.vol, 3)} <span style="font-size:11px;color:var(--gris)">m³</span>` +
     (c.total
-      ? ` <span class="dim" style="font-weight:600">·</span> ${ni(c.total)} ` +
-        `<span style="font-size:10px;font-weight:700;color:var(--zinc-500)">form.</span>`
+      ? ` <span class="dim" style="">·</span> ${ni(c.total)} ` +
+        `<span style="font-size:11px;color:var(--gris)">form.</span>`
       : '');
   return [geo.join(' <span class="dim">·</span> '), res];
 }
@@ -2171,7 +2073,7 @@ function pintarFilasCol(){
       </div>
       <div class="row-foot">
         <p class="muted num">${pieGeo}</p>
-        <p class="num" style="font-size:13px;font-weight:800;color:var(--tinta)">${pieRes}</p>
+        <p class="num" style="font-size:13px;color:var(--tinta)">${pieRes}</p>
       </div>`;
 
     // Cambio de forma de sección
@@ -2801,7 +2703,7 @@ function pieAce(f, c){
     `${ni(c.cant)} pieza${c.cant === 1 ? '' : 's'} = ${nf(c.lTot,2)} m` +
     (c.avisos ? ` <span class="aviso">· ${c.avisos} más larga${c.avisos === 1 ? '' : 's'} ` +
                 `que la varilla: hay que traslapar</span>` : '');
-  const res = `${nf(c.peso,2)} <span style="font-size:10px;font-weight:700;color:var(--zinc-500)">kg</span>`;
+  const res = `${nf(c.peso,2)} <span style="font-size:11px;color:var(--gris)">kg</span>`;
   return [geo, res];
 }
 
@@ -2979,15 +2881,15 @@ function croquisAce(b){
     piezas +=
       `<path d="M ${R(p[0]+n[0]*5)} ${R(p[1]+n[1]*5)} L ${R(a[0]+n[0]*4)} ${R(a[1]+n[1]*4)} ` +
       `M ${R(q[0]+n[0]*5)} ${R(q[1]+n[1]*5)} L ${R(b[0]+n[0]*4)} ${R(b[1]+n[1]*4)}" ` +
-      `fill="none" stroke="var(--zinc-600)" stroke-width="1"/>` +
+      `fill="none" stroke="var(--gris-2)" stroke-width="1"/>` +
       `<path d="M ${R(a[0])} ${R(a[1])} L ${R(b[0])} ${R(b[1])} ${marca(a)} ${marca(b)}" ` +
-      `fill="none" stroke="var(--zinc-500)" stroke-width="1.2"/>`;
+      `fill="none" stroke="var(--gris)" stroke-width="1.2"/>`;
 
     const mx = (a[0] + b[0]) / 2 + n[0]*9, my = (a[1] + b[1]) / 2 + n[1]*9;
     const vert = Math.abs(n[0]) > Math.abs(n[1]);
     const anc  = vert ? (n[0] > 0 ? 'start' : 'end') : 'middle';
     const ty   = vert ? my + 4 : (n[1] > 0 ? my + 9 : my - 1);
-    piezas += `<text x="${R(mx)}" y="${R(ty)}" text-anchor="${anc}" fill="var(--zinc-300)" ` +
+    piezas += `<text x="${R(mx)}" y="${R(ty)}" text-anchor="${anc}" fill="var(--tinta)" ` +
       `font-size="12" font-weight="700" letter-spacing="-.01em">${ct.l} = ` +
       `${g.u === 'cm' ? dim(ct.v) : nf(ct.v, 2)} ${g.u}</text>`;
   });
@@ -3102,13 +3004,13 @@ function pintarFilasAce(){
         </button>
       </div>
       <div class="barras">
-        <div class="lineas-cab"><span>POSICIÓN</span><span>CANTIDAD</span><span>DIÁMETRO</span><span></span></div>
+        <div class="lineas-cab"><span>Posición</span><span>Cantidad</span><span>Diámetro</span><span></span></div>
         ${c.barras.map(pintarBarra).join('')}
         <button class="btn-linea" data-add="1">+ Agregar barra</button>
       </div>
       <div class="row-foot">
         <p class="desglose">${pieGeo}</p>
-        <p class="num" style="font-size:13px;font-weight:800;color:var(--tinta)">${pieRes}</p>
+        <p class="num" style="font-size:13px;color:var(--tinta)">${pieRes}</p>
       </div>`;
 
     /* Refresco ligero: recalcula pie, croquis, diagramas y resultados sin
