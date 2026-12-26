@@ -1,11 +1,12 @@
 # STICK QUANTITY — Bitácora del proyecto
 
-## v1.18.0 — estilo Luz (UI SYSTEM v7, 2026-12-26) — en local, sin publicar
+## v1.18.0 — estilo Luz (UI SYSTEM v7, 2026-12-26) — publicada el 2026-12-26 con su visto bueno
 Mismo aspecto de STICK BUDGETS, aprobado por el Señor Stick para toda la familia. Sin cambios en cálculos, Excel ni respaldo.
 - **De dónde sale:** el `<style>` empieza con `luz.css` del UI SYSTEM y más abajo lleva `hoja.css`; `flecha.js` va en su propio `<script>`. Se cambian en el sistema y se copian aquí. Los nombres viejos (`--zinc-*`, `--bg`, `--contratinta`) ya no existen.
 - **Qué cambió:** tarjetas de radio 20 y botones y campos en rectángulo redondeado (ya no píldoras), letra sin negritas salvo el botón principal, rótulos en minúscula, lo elegido con brillo desde abajo y una raya, y la luz que recorre la flecha cada 9 s. El total de cada resumen lleva la línea de luz.
 - **Verificado** con datos inventados: tres capítulos, Ajustes, confirmar y barra abierta, en oscuro y claro a 390 px; además 320, 820 (claro) y 1440 px (oscuro). Sin errores de consola ni desborde horizontal; 289 textos por modo con contraste de 4,5 o más.
-- **Falta:** el iPhone real, volver a exportar un Excel (su código no cambió) y publicarla (push a `main`).
+- **Anti-zoom completo:** faltaba la guardia de gestos del §19.3 (obligatoria antes de publicar); va copiada literal en el `<head>`.
+- **Falta:** el iPhone real y volver a exportar un Excel (su código no cambió).
 
 ## v1.17.0 — vista de iPad y computador (UI SYSTEM §5.5, 2026-12-21) — publicada con su visto bueno
 - **El celular no cambia.** Desde 768 px los márgenes laterales pasan a 32 px.

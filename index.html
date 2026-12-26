@@ -12,6 +12,49 @@
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="icon" href="./favicon.png?v=6" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=8">
+<!-- Anti-zoom de la familia (STICK UI SYSTEM §19.3): copia literal, no editar aquí -->
+<script>
+  (function () {
+    var stop = function (e) { e.preventDefault(); };
+
+    /* 1. Escritorio: pinch de trackpad y Ctrl+rueda llegan como 'wheel'. */
+    document.addEventListener('wheel', function (e) {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+
+    /* 2. Safari (iOS y macOS): eventos propietarios del pinch. */
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) {
+      document.addEventListener(t, stop, { passive: false });
+    });
+
+    /* 3. iPhone: el pinch real son dos dedos. Cortarlo aqui es lo unico
+          que de verdad frena el zoom en Safari movil. */
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('touchmove', function (e) {
+      if (e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+
+    /* 4. iPhone: doble toque para hacer zoom. Se anula solo si los dos
+          toques caen en el mismo punto (<30px) y en menos de 300ms — asi
+          dos toques rapidos en botones distintos NO se pierden. */
+    var tPrev = 0, xPrev = 0, yPrev = 0;
+    document.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0];
+      if (!t) return;
+      if (e.timeStamp - tPrev <= 300 &&
+          Math.abs(t.clientX - xPrev) < 30 &&
+          Math.abs(t.clientY - yPrev) < 30) e.preventDefault();
+      tPrev = e.timeStamp; xPrev = t.clientX; yPrev = t.clientY;
+    }, { passive: false });
+
+    /* 5. Atajo de teclado. El navegador lo reserva y no siempre cede. */
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '_', '0'].indexOf(e.key) !== -1) e.preventDefault();
+    }, { passive: false });
+  })();
+</script>
 <title>STICK QUANTITY</title>
 <meta name="description" content="Calculadora de cantidades de obra. Mampostería, concreto de columnas y despiece de acero: ladrillos, mortero, volumen, formaleta y varillas, con exportación a Excel.">
 <meta property="og:type" content="website">
