@@ -27,7 +27,7 @@ Calcula la cantidad de unidades a partir de:
 - **Tipo de unidad** — catálogo de referencias del mercado colombiano (bloque H-10 a H-20,
   estructural, tolete, farol, bloque de concreto) o medidas personalizadas medidas en obra.
 - **Junta** — 1.0, 1.5, 2.0, 2.5, 3.0 cm o un valor propio.
-- **Muros** — una fila por muro, en área directa (m²) o largo × alto (m), con cantidad de
+- **Muros** — uno por renglón, en área directa (m²) o largo × alto (m), con cantidad de
   muros iguales y descuento de vanos.
 - **Desperdicio** — porcentaje global, 5 % por defecto.
 
@@ -119,7 +119,7 @@ solo lo de la tanda más grande: el detalle de cada fila muestra las piezas de u
 ### Pedido por WhatsApp
 
 El resumen se copia como un **mensaje de pedido**, listo para pegar en WhatsApp: el total arriba en
-negrita, el desglose debajo y el detalle por columna al final. Dos interruptores deciden qué entra —
+negrita, el desglose debajo y el detalle por columna al final. Dos botones deciden qué entra —
 **Concreto**, **Formaleta** o los dos—, de modo que a la planta de concreto le llegue solo el m³ por
 resistencia y al alquilador de formaleta solo el conteo de piezas. El título del mensaje cambia
 según el caso: *PEDIDO DE OBRA*, *PEDIDO DE CONCRETO* o *PEDIDO DE FORMALETA*.
@@ -140,14 +140,14 @@ solo entregan volumen, porque el panel recto no las encofra.
 
 ## Acero — despiece
 
-Una **tarjeta por elemento**: la viga V-101, la columna C-30. Adentro van sus **barras**, y cada
+Una **tarjeta por elemento**: la viga V-101, la columna C-30. Al tocarla se abre con sus **barras**, y cada
 barra tiene lo suyo —figura, medidas, posición, cantidad y diámetro—, así que una misma tarjeta
 lleva una recta arriba, dos escuadras abajo y sus estribos, como se lee un plano.
 
 Cerrada, una barra es un renglón con su **diagrama pequeñito**, el nombre de su figura y su
 longitud: con seis barras parecidas, el dibujo es lo que evita perderse. Al tocarlo se abre y
-aparecen los cuatro botones de figura —que se escogen **tocando su dibujo**: recta, escuadra
-sencilla, doble escuadra o estribo—, los campos de medida (las letras `A`, `B` y `C` del dibujo son
+aparecen los cinco botones de figura —que se escogen **tocando su dibujo**: recta, escuadra
+sencilla, doble escuadra, Z o estribo—, los campos de medida (las letras `A`, `B` y `C` del dibujo son
 las mismas de los campos) y el **croquis acotado de esa barra, a escala**.
 
 La **cantidad admite sumas**: `11+7+11` son once estribos en un extremo, siete al centro y once en
@@ -219,7 +219,8 @@ Verificar siempre contra los planos estructurales.
 ## Respaldo
 
 Todo lo que escribes vive en el navegador, y eso se pierde solo: al limpiar datos de navegación,
-al cambiar de equipo o al entrar desde otro navegador. En **Ajustes**, arriba a la derecha, hay dos opciones:
+al cambiar de equipo o al entrar desde otro navegador. En **Ajustes** (arriba a la derecha en el
+celular; en la barra de la izquierda en iPad y computador) hay dos opciones:
 
 - **Guardar respaldo** — descarga un `.json` con **los tres capítulos**, no solo el que estés viendo.
 - **Restaurar respaldo** — vuelve a cargar ese `.json`. Avisa qué entra y qué se reemplaza antes
@@ -230,10 +231,12 @@ trabajo nuevo.
 
 ## Uso
 
-Abrir `index.html` en cualquier navegador, o entrar al enlace de GitHub Pages. Los datos quedan
-guardados en el navegador (`localStorage`); no se envía nada a ningún servidor.
+Abrir `index.html` en cualquier navegador, o entrar al enlace de GitHub Pages. Abajo (o a la
+izquierda en pantalla grande) se cambia de capítulo; el botón **+** registra un muro, una columna o un
+elemento de acero, y al tocar uno ya anotado se abre para corregirlo. Los datos quedan guardados en el
+navegador (`localStorage`) a medida que se escriben; no se envía nada a ningún servidor.
 
 ## Stack
 
-HTML + CSS + JavaScript en un único archivo. Sistema visual de la familia Stick
-(dark-first, escala zinc, tipografía del sistema), replicado en CSS puro.
+HTML + CSS + JavaScript en un único archivo, sin dependencias. El aspecto y el movimiento son del
+STICK UI SYSTEM, con modo oscuro y claro.
