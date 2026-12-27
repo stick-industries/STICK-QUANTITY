@@ -1309,7 +1309,7 @@ window.STICK = Object.assign(window.STICK || {}, (() => {
     ], S.t(220, S.SUAVE), { fill: 'both' })).then(() => { if (termina === mio) mio(); });
   }
   const donde = e => ({ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth });
-  /** El padre de la caja necesita `position: relative` (lo trae `main`, en sueltas.css). */
+  /** El padre de la caja necesita `position: relative` (lo trae `main`, en suelta.css). */
   S.paso = (sale, entra, dir) => {
     termina?.();
     const y = scrollY, sitio = donde(sale);
