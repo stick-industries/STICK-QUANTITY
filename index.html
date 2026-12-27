@@ -382,7 +382,7 @@ input[type='date']::-webkit-calendar-picker-indicator { opacity: .6; cursor: poi
    STICK UI SYSTEM v8 — dock.css: la navegación y el registro que nace de ella.
    Una sola pieza para todos los tamaños: abajo en el celular y de pie a la
    izquierda desde 768 px. Sólida, sin desenfoque. La mueven Dock.tsx y
-   CapaRegistro.tsx (en las apps de un solo HTML, stick.js).
+   CapaRegistro.tsx (sin React, dock.js y registro.js).
    ===================================================================== */
 .nav {
   position: fixed; z-index: 20; left: 50%; bottom: var(--abajo); translate: -50% 0; will-change: transform;
@@ -1171,15 +1171,13 @@ window.STICK = Object.assign(window.STICK || {}, (() => {
 /* fin STICK */
 /* STICK dock.js */
 /* =====================================================================
-   STICK UI SYSTEM v8 — dock.js: la navegación y el cambio de sección.
+   STICK UI SYSTEM v8 — dock.js: la navegación.
      const dock = STICK.dock(nav, {                  // nav: un <nav> vacío, fuera de `.lienzo`
        secciones: [{ id, etiqueta, icono }],         // icono: SVG como texto, 20 px
        activa, alCambiar(id, dir),                   // dir: 1 si va hacia la derecha
        alRegistrar, registra: 'Registrar gasto',     // con él sale el «+»
        alAjustar });
      dock.ir(id)
-     STICK.repinta(caja, dir, () => …)               // la app vuelve a llenar la misma caja
-     STICK.paso(sale, entra, dir)                    // la app muestra otra sección ya hecha
    ===================================================================== */
 (S => {
   const AIRE = 6;   // entre el borde del dock y los botones: el mismo de dock.css
@@ -1283,7 +1281,15 @@ window.STICK = Object.assign(window.STICK || {}, (() => {
     senala();
     return { ir, get actual() { return actual; } };
   };
-
+})(window.STICK);
+/* fin STICK */
+/* STICK pestana.js */
+/* =====================================================================
+   STICK UI SYSTEM v8 — pestana.js: el cambio de sección. Va después de motor.js.
+     STICK.repinta(caja, dir, () => …)               // la app vuelve a llenar la misma caja
+     STICK.paso(sale, entra, dir)                    // la app muestra otra sección ya hecha
+   ===================================================================== */
+(S => {
   /* ── Cambio de sección por capas ───────────────────────────────────────
      La vieja se aleja y la nueva llega desde adelante o desde atrás. Se mueve
      entera, como una sola lámina: nunca tarjeta por tarjeta. */
@@ -1635,7 +1641,8 @@ window.STICK = Object.assign(window.STICK || {}, (() => {
    El panel es la misma pieza del dock, ya crecida; al cerrar vuelve a serlo y
    al guardar se recoge en una cápsula que confirma. Necesita el dock con «+».
      const r = STICK.registro({ titulo, color, color2, color3, protegido: () => hayAlgoEscrito, alCerrar })
-       r.cuerpo.append(…); r.pie.append(boton); r.luces('var(--rose)')
+       r.cuerpo.append(…); r.pie.append(boton); r.abre()   // se llena antes de abrir: así todo sube a la vez
+       r.luces('var(--rose)')                              // cambia el color con el panel abierto
        r.guardar({ nombre: 'Leche', dato: '×2', color: 'var(--emerald)', tono: 'gain' }, () => anota())
        r.cierra()
    ===================================================================== */
