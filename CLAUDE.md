@@ -2,7 +2,7 @@
 
 ## Estado actual
 - **Qué es:** calculadora web de cantidades de obra: mampostería, concreto de columnas con formaleta y acero de refuerzo (despiece, croquis acotado y cartilla `.xlsx`). Un solo `index.html`, sin compilación, sin servidor y sin cuentas.
-- **Versión:** `v2.0.0` (2026-12-27), pasada al STICK UI SYSTEM v8. **Está en la rama local `v8`, sin publicar**: falta el visto bueno del Señor Stick. En línea sigue la v1.18.0 (rama `main`).
+- **Versión:** `v2.0.0` (2026-12-27), pasada al STICK UI SYSTEM v8. **En línea desde el 2026-12-27**, con su visto bueno (rama `main`).
 - **En línea:** https://stick-industries.github.io/STICK-QUANTITY/ · repositorio **público** `stick-industries/STICK-QUANTITY`, rama `main`, raíz `/`. No poner datos personales ni de obra en el código.
 - **Siguiente paso grande:** Supabase + Vercel con login y nivel de obra (ver Pendientes).
 - El historial de versiones está en Git; aquí queda solo lo que sigue vigente.
